@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#120e16">
+  <meta name="description" content="Авторский архив Nice Vinyl. ИИ-персонажи, лорбуки, Indamind AI, Картотека и Гардероб промтов.">
+  <title>Nice Vinyl — Между строк</title>
+  <link rel="icon" href="./assets/ink.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css"><script defer src="./book.js"></script>
+</head>
+<body>
+  <a class="skip" href="#book">К архиву</a>
+  <header class="topbar"><a class="wordmark" href="#portrait" aria-label="Nice Vinyl — на обложку"><span aria-hidden="true">✧</span> Nice Vinyl</a><nav aria-label="Навигация сайта"><a href="#indamind">Проекты</a><a href="#contacts">Контакты</a></nav></header>
+  <main>
+    <div class="desk" id="book" tabindex="-1">
+      <div class="cover">
+        <section class="intro paper" aria-labelledby="name">
+          <div class="running"><span class="ink-star" aria-hidden="true">✧</span> Авторский архив</div>
+          <h1 id="name">Nice<br><em>Vinyl</em><span class="flourish" aria-hidden="true">✧</span></h1>
+          <div class="intro-copy"><p>Придумываю ИИ-персонажей, пишу лорбуки и развиваю <a href="#indamind">Indamind AI</a>. Здесь собрала миры и инструменты, которые делаю для ролевых историй.</p></div>
+          <a class="action" href="https://t.me/your_cai" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">✉︎</span> Мой Telegram</a>
+          <div class="colophon"><i></i><span>Между строк</span></div>
+        </section>
+        <div class="folio">
+          <nav class="tabs" aria-label="Разделы архива">
+            <a href="#portrait" class="tab" data-page="portrait">Постеры</a>
+            <a href="#indamind" class="tab" data-page="indamind">Indamind AI</a>
+            <a href="#catalog" class="tab" data-page="catalog">Картотека</a>
+            <a href="#wardrobe" class="tab" data-page="wardrobe">Гардероб</a>
+          </nav>
+          <div class="leaves">
+            <section class="leaf paper portrait" id="portrait" aria-labelledby="portrait-title">
+              <h2 id="portrait-title" class="sr">Постеры с маскотом</h2>
+              <a id="art-link" class="frame" href="./assets/afterhours.webp" target="_blank" rel="noopener noreferrer" aria-label="Открыть постер в полном размере">
+                <img id="art" src="./assets/afterhours.webp" alt="Маскот в чёрной куртке достаёт светящуюся кассету." fetchpriority="high">
+                <span class="expand" aria-hidden="true">⛶</span>
+              </a>
+              <div class="player"><div class="track" aria-live="polite" aria-atomic="true"><small id="count">01 / 08</small><strong id="track-name">После полуночи</strong></div>
+              <div class="controls" hidden><button type="button" id="prev" aria-label="Предыдущий постер">‹</button><button type="button" id="next" aria-label="Следующий постер">›</button></div></div>
+            </section>
+            <section class="leaf paper project" id="indamind" aria-labelledby="indamind-title">
+              <div class="running">Платформа для ролевых</div><h2 id="indamind-title">Indamind <em>AI</em></h2>
+              <p>Здесь можно выбрать ИИ-персонажа и начать с ним историю. Я развиваю платформу, пишу героев и придумываю сцены для первого сообщения.</p>
+              <div class="specimen scene"><small>Из моих миров · Весперис</small><blockquote>Триста лет в этом мире жили только женщины. Сегодня Разлом открылся снова.</blockquote></div>
+              <div class="project-links"><a class="action" href="https://indamindai.com" target="_blank" rel="noopener noreferrer">Открыть Indamind AI</a><a class="textlink" href="https://t.me/indamindbot" target="_blank" rel="noopener noreferrer">Канал проекта</a></div>
+              <div class="caption"><i>Миры и персонажи</i><span>02 / 04</span></div>
+            </section>
+            <section class="leaf paper project" id="catalog" aria-labelledby="catalog-title">
+              <div class="running">Программа для Windows</div><h2 id="catalog-title">Карто<em>тека</em></h2>
+              <p>Мой локальный архив для персонажей и миров. В нём я храню портреты, отмечаю связи между героями и собираю всё, что пригодится в следующей сцене.</p>
+              <div class="specimen filecard"><small>Карточка персонажа</small><strong>Ника Винил</strong><dl><dt>Мир</dt><dd>Академия Веритас</dd><dt>Фамильяр</dt><dd>Сут, чёрная бабочка</dd></dl></div>
+              <div class="project-links"><a class="action" href="https://t.me/your_cai" target="_blank" rel="noopener noreferrer">Авторский канал</a></div>
+              <div class="caption"><i>Архив историй</i><span>03 / 04</span></div>
+            </section>
+            <section class="leaf paper project" id="wardrobe" aria-labelledby="wardrobe-title">
+              <div class="running">Коллекция промтов</div><h2 id="wardrobe-title">Гардероб <em>промтов</em></h2>
+              <p>Образы для персонажей и готовые описания одежды. Выбери костюм, скопируй промт и примерь его на своего героя в генераторе изображений.</p>
+              <div class="specimen swatch"><div class="fabric" aria-hidden="true"></div><div><small>Образ маскота</small><strong>Чёрный глянец</strong><i>Малиновый свет по контуру</i></div></div>
+              <div class="project-links"><a class="action" href="https://indamind.github.io/costumes/" target="_blank" rel="noopener noreferrer">Открыть гардероб</a></div>
+              <div class="caption"><i>Листы с образами</i><span>04 / 04</span></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer id="contacts" tabindex="-1"><div><i>Nice Vinyl</i><span>Где меня найти</span></div><nav aria-label="Контакты"><a href="https://t.me/your_cai" target="_blank" rel="noopener noreferrer">Мой Telegram</a><a href="https://t.me/indamindbot" target="_blank" rel="noopener noreferrer">Канал Indamind</a><a href="https://indamind.github.io/costumes/" target="_blank" rel="noopener noreferrer">Гардероб промтов</a></nav></footer>
+</body></html>
