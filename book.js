@@ -1,6 +1,5 @@
 (() => {
   const video = document.querySelector('video');
-  const playback = document.querySelector('#playback');
   const toggle = document.querySelector('.lang');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const translation = [...document.querySelectorAll('[data-en]')].map(node => ({
@@ -18,13 +17,6 @@
   let lang = stored('nicevinyl.lang') === 'en' ? 'en' : 'ru';
   const description = document.querySelector('meta[name=description]');
   const russianDescription = description.content;
-  function transport() {
-    const active = !video.paused;
-    playback.dataset.playing = String(active);
-    const text = lang === 'ru' ? (active ? 'Пауза' : 'Пуск') : (active ? 'Pause' : 'Play');
-    playback.querySelector('[data-play-label]').textContent = text;
-    playback.setAttribute('aria-label', lang === 'ru' ? (active ? 'Приостановить помехи' : 'Включить помехи') : (active ? 'Pause tape noise' : 'Play tape noise'));
-  }
   function translate() {
     document.documentElement.lang = lang;
     document.title = lang === 'ru' ? 'Nice Vinyl — Оранжерея VHS' : 'Nice Vinyl — VHS Greenhouse';
@@ -33,7 +25,6 @@
     for (const item of accessible) item.node.setAttribute('aria-label', item[lang]);
     toggle.title = lang === 'ru' ? 'Switch to English' : 'Переключить на русский';
     toggle.setAttribute('aria-label', toggle.title);
-    transport();
   }
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
@@ -43,52 +34,35 @@
   });
   translate();
 
-  const keys = [...document.querySelectorAll('[data-key]')];
-  const sheets = [...document.querySelectorAll('[data-sheet]')];
-  const readout = document.querySelector('.readout output');
-  let current = 0;
-  function load(index) {
-    current = (index + sheets.length) % sheets.length;
-    sheets.forEach((sheet, i) => {
-      sheet.hidden = i !== current;
-      sheet.classList.toggle('reveal', i === current);
-      keys[i].setAttribute('aria-pressed', String(i === current));
-    });
-    readout.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
-  }
-  const monitor = document.querySelector('.monitor');
-  keys.forEach((key, i) => {
-    key.addEventListener('click', event => {
-      load(i);
-      if (event.detail && matchMedia('(max-width: 680px)').matches &&
-          monitor.getBoundingClientRect().bottom > window.innerHeight) {
-        monitor.scrollIntoView({block:'nearest', behavior:reducedMotion.matches ? 'instant' : 'smooth'});
-      }
-    });
-  });
-  load(0);
 
-  let wanted = !reducedMotion.matches && stored('nicevinyl.play') !== 'off';
+  // The television is decorative: no on-page playback controls.
   let onScreen = true;
   function sync() {
-    if (wanted && onScreen && !document.hidden) video.play().catch(transport);
-    else video.pause();
+    if (!reducedMotion.matches && onScreen && !document.hidden) {
+      video.muted = true;
+      video.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
+    } else video.pause();
   }
-  playback.hidden = false;
-  playback.addEventListener('click', () => {
-    wanted = video.paused;
-    remember('nicevinyl.play', wanted ? 'on' : 'off');
-    sync();
-  });
-  video.addEventListener('play', transport);
-  video.addEventListener('pause', transport);
-  video.addEventListener('error', () => { playback.hidden = true; });
-  reducedMotion.addEventListener('change', () => {
-    wanted = !reducedMotion.matches && stored('nicevinyl.play') !== 'off';
-    sync();
-  });
+  video.addEventListener('contextmenu', event => event.preventDefault());
+  reducedMotion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(video);
   } else sync();
+  const tapes = [...document.querySelectorAll('[data-tape]')];
+  const sheets = [...document.querySelectorAll('[data-sheet]')];
+  const readout = document.querySelector('.shelf-preview output');
+  let selected = 0;
+  function selectTape(i) {
+    if (i === selected) return;
+    selected = i;
+    tapes.forEach((t,n) => t.dataset.selected = String(n === i));
+    sheets.forEach((s,n) => { s.hidden = n !== i; s.classList.toggle('reveal', n === i); });
+    readout.textContent = String(i+1).padStart(2,'0') + ' / 04';
+  }
+  tapes.forEach((t,i) => {
+    t.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') selectTape(i); });
+    t.addEventListener('focus', () => selectTape(i));
+    t.addEventListener('click', () => selectTape(i));
+  });
 })();

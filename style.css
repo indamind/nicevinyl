@@ -214,3 +214,239 @@
 .spine strong {font-size:clamp(15px,5cqw,26px)}
 .spine small {font-size:clamp(11px,2.4cqw,13px)}
 .monitor {padding-bottom:12px}
+
+
+/* Permanent torn frame and antique greenhouse shelving. */
+.hero{border-color:transparent;border-radius:8px;box-shadow:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:26px solid transparent;border-image:url('./assets/frame-torn.svg') 36 round;opacity:.85}
+.greenhouse-shelf{position:relative;isolation:isolate;padding:0 clamp(16px,3vw,42px) 0;background:linear-gradient(90deg,#09070a 0%,#1d151a 8%,#161318 50%,#1d151a 92%,#09070a 100%);box-shadow:0 24px 45px #060407bd,inset 0 0 40px #030203;border:1px solid #6d4e4b;border-radius:3px;}
+.greenhouse-shelf::before,.greenhouse-shelf::after{content:"";position:absolute;top:0;bottom:0;width:clamp(12px,2.1vw,26px);z-index:1;background:linear-gradient(90deg,#18101a80,#91665c45,#1b1118a8),url('./assets/wood-grain.webp') center/190px 100%;box-shadow:inset 1px 0 #ad877b88,inset -2px 0 #1b1018,2px 0 9px #080507;pointer-events:none}.greenhouse-shelf::before{left:0}.greenhouse-shelf::after{right:0;transform:scaleX(-1)}
+.shelf-crown,.shelf-base,.shelf-plank{background:linear-gradient(0deg,#100b10b0,#2c1c22a0 22%,#8d645b32 80%,#bb9b7750),url('./assets/wood-grain.webp') center/100% auto;box-shadow:0 7px 10px #050306b0,inset 0 1px #b58c736e,inset 0 -2px #10090d;position:relative;z-index:2;}
+.shelf-crown{margin:0 calc(-1 * clamp(16px,3vw,42px));padding:10px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:8px;color:#c5b29d;font:600 clamp(8px,1vw,11px) var(--mono);letter-spacing:.13em;border-radius:3px 3px 0 0}.shelf-crown i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#a68a72,transparent)}
+.shelf-bays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(16px,3vw,38px);position:relative;padding:6px 0 0;background:radial-gradient(ellipse at 50% 20%,#74516c24,transparent 65%);}
+.shelf-bays::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:clamp(9px,1.6vw,18px);transform:translateX(-50%);background:linear-gradient(90deg,#100c0fb0,#8c66593d,#150d14bd),url('./assets/wood-grain.webp') center/120px 100%;box-shadow:0 0 9px #080509;}
+.shelf-bay{position:relative;isolation:isolate;display:grid;align-content:end;padding:18px 7px 0;min-width:0;background:radial-gradient(ellipse at 50% 80%,#7d4b6525,transparent 80%),repeating-linear-gradient(90deg,transparent 0 24%,#0806094d 24.2% 24.6%,transparent 25% 50%);}
+.bay-index{position:absolute;top:3px;left:12px;color:#998275;font:9px var(--mono);letter-spacing:.16em}.shelf-tape{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:0;height:auto;aspect-ratio:6.25;min-width:0;position:relative;z-index:3;padding:6px 8% 6px 34%;border-radius:5px;box-shadow:0 5px 5px #000b;transition:transform .28s var(--ease),filter .28s var(--ease),box-shadow .28s var(--ease);}.shelf-tape .spine{row-gap:3px}.shelf-tape .spine strong{font-size:clamp(15px,2.05vw,27px);text-wrap:initial}.shelf-tape .spine small{font-size:clamp(10px,1vw,13px)}.tape-arrow{font-size:15px;margin-left:5px;color:#e5c7e9;opacity:.68}.shelf-tape.archive .edge-art{filter:hue-rotate(35deg) saturate(.68)}.archive-charm{position:absolute;left:8%;top:5%;height:90%;width:24%;object-fit:contain;filter:drop-shadow(0 2px 3px #100916);pointer-events:none}.shelf-plank{height:clamp(13px,1.7vw,21px);margin:2px -10px 0;transform:perspective(220px) rotateX(10deg);border-bottom:1px solid #2e1d23;}.shelf-base{height:19px;margin:0 calc(-1 * clamp(16px,3vw,42px));display:flex;justify-content:space-around;align-items:center;border-radius:0 0 4px 4px}.shelf-base i{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bb9a78,#543b34 70%,#1b1118);box-shadow:1px 1px 2px #080407}.ivy{position:absolute;pointer-events:none;z-index:4;width:clamp(65px,9vw,112px);height:auto;top:-16px;filter:drop-shadow(0 3px 5px #080a07);}.ivy-left{left:calc(-1 * clamp(23px,3.8vw,42px));}.ivy-right{right:calc(-1 * clamp(23px,3.8vw,42px));transform:scaleX(-1);top:-5px;opacity:.87;}
+@media(hover:hover) and (pointer:fine){.shelf-tape:hover{transform:translateY(-5px) scale(1.025);filter:brightness(1.15);box-shadow:0 9px 13px #000b,0 0 20px #ad6cc340;}.shelf-tape:hover .tape-arrow{opacity:1}.shelf-tape:active{transform:translateY(-1px) scale(.99)}}
+@media(max-width:680px){.hero::after{border-width:19px}.shelf-bays{grid-template-columns:minmax(0,1fr);gap:0}.shelf-bays::before{display:none}.shelf-bay{padding:16px 3px 0}.shelf-tape{aspect-ratio:auto;min-height:60px;padding:7px 7% 7px 33%;}.shelf-tape .spine strong{font-size:clamp(15px,4.6vw,22px)}.shelf-tape .spine small{font-size:clamp(10px,2.8vw,12px)}.ivy{width:65px;opacity:.85}.ivy-left{left:-16px}.ivy-right{right:-16px}.greenhouse-shelf{margin-inline:5px}.shelf-crown{letter-spacing:.04em}.tape-arrow{font-size:12px;margin-left:2px}.archive-charm{left:7%}}
+@media(max-width:355px){.shelf-tape{padding-left:30%;padding-right:5%}.shelf-tape .spine strong{font-size:14px}.shelf-tape .spine small{font-size:10px}.ivy{width:50px}.shelf-crown{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.shelf-tape:hover{transform:none}}
+
+.shelf-crown{padding-inline:clamp(54px,7vw,85px)}.shelf-tape.archive .edge-art{filter:hue-rotate(-48deg) saturate(.72)}
+@media(max-width:680px){.shelf-crown{padding-inline:48px}.ivy-left{left:-23px}.ivy-right{right:-23px}.ivy{width:60px}}
+@media(max-width:355px){.shelf-crown{padding-inline:40px}.ivy{width:48px}.ivy-left{left:-17px}.ivy-right{right:-17px}}
+@media(max-width:680px){.ivy-left{left:-16px}.ivy-right{right:-16px}}
+
+/* A viewing station in the left bay, with four physical cassette slots on the right. */
+.shelf-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(16px,3vw,38px);align-items:stretch;position:relative;padding:14px 0 8px}
+.shelf-layout::before{content:"";position:absolute;left:calc(47.5% - 1px);top:0;bottom:0;width:10px;transform:translateX(-50%);background:linear-gradient(90deg,#1b1118,#75534d,#21151c),url('./assets/wood-grain.webp');box-shadow:0 0 10px #080509;pointer-events:none;display:none}
+.shelf-preview{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-height:0;padding:clamp(12px,1.6vw,22px);border:0;border-radius:4px;background:radial-gradient(ellipse at 50% 40%,#302331,#171219 70%);box-shadow:inset 0 0 25px #060408,0 3px 10px #050307;isolation:isolate}
+.shelf-preview::after{content:"";position:absolute;inset:0;border:17px solid transparent;border-image:url('./assets/frame-torn.svg') 36 round;pointer-events:none;opacity:.7;z-index:2}
+.shelf-preview .display-link{height:clamp(155px,17vw,226px);background:radial-gradient(ellipse at 50% 70%,#61405e55,#100d14 75%);border-color:#b89aaf20;overflow:hidden}
+.shelf-preview .caption{padding:14px 2px 6px}.shelf-preview .caption p{min-height:4.3em}.shelf-preview .caption h3{font-size:clamp(1.45rem,2.4vw,2.2rem)}
+.shelf-layout .shelf-bays{grid-template-columns:minmax(0,1fr);gap:0;padding:0;align-content:center}.shelf-layout .shelf-bays::before{display:none}.shelf-layout .shelf-bay{padding-top:12px}.shelf-layout .shelf-tape{aspect-ratio:6.25}.shelf-layout .shelf-plank{height:clamp(10px,1.3vw,16px)}
+.shelf-tape[data-selected=true]{box-shadow:0 0 0 1px #d2a7d6,0 5px 8px #000b,0 0 16px #b973b640}.shelf-tape[data-selected=true] .tape-arrow{opacity:1;color:#ffddff}
+.shelf-preview .sheet.reveal{animation:side-unload .38s var(--ease) both}@keyframes side-unload{from{opacity:.15;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+
+@media(max-width:680px){.shelf-layout{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:10px}.shelf-preview{order:2;padding:14px}.shelf-layout .shelf-bays{order:1}.shelf-layout .shelf-tape{aspect-ratio:auto;min-height:60px}.shelf-preview .display-link{height:160px}.shelf-preview .caption p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.shelf-preview .sheet.reveal{animation:none}}
+
+/* Botanical frame: painted orchids, ivy and weathered vine. */
+.ivy{width:clamp(88px,10.6vw,136px);height:auto;top:-29px;filter:drop-shadow(3px 6px 5px #080507b5);opacity:1;user-select:none;}
+.ivy-left{left:calc(-1 * clamp(16px,2.1vw,27px));}
+.ivy-right{right:calc(-1 * clamp(16px,2.1vw,27px));top:-14px;transform:scaleX(-1);filter:hue-rotate(11deg) brightness(.85) drop-shadow(3px 6px 5px #080507b5);width:clamp(74px,9vw,116px);opacity:.94;}
+.shelf-crown{padding-inline:clamp(85px,10vw,125px);}
+@media(max-width:680px){.ivy{width:62px;top:-13px;}.ivy-left{left:-15px}.ivy-right{width:53px;right:-14px;top:-7px}.shelf-crown{padding-inline:48px;}}
+@media(max-width:355px){.ivy{width:52px;top:-11px}.ivy-right{width:44px;top:-6px}.ivy-left{left:-12px}.ivy-right{right:-11px}.shelf-crown{padding-inline:40px}}
+
+
+/* --- polish pass: section title + archive cassette label --- */
+.section-head{align-items:end;gap:18px}
+.library-title{display:flex;flex-direction:column;gap:6px;position:relative;margin:0;padding:0 0 6px}
+.library-kicker{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:5px 12px 4px;border-radius:999px;border:1px solid #ffffff1f;background:linear-gradient(180deg,#ffffff12,#ffffff05);box-shadow:inset 0 1px 0 #ffffff14,0 8px 18px #120b1670;font:600 clamp(10px,1.05vw,12px)/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#d9b8cf}
+.library-kicker::before,.library-kicker::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,transparent,#d8b2d1,transparent);opacity:.9}
+.library-main{display:inline-block;position:relative;font:italic 700 clamp(2rem,5.1vw,4rem)/.92 var(--serif);letter-spacing:-.03em;color:#fff8ff;text-shadow:0 2px 8px #0d0712,0 10px 30px #b768c52e}
+.library-main::after{content:"";display:block;width:min(100%,430px);height:14px;margin-top:8px;background:radial-gradient(ellipse at center,#ca8ed4 0,#e6c5ef 20%,#b971bf 38%,transparent 72%);mask:linear-gradient(90deg,transparent 0,black 8%,black 92%,transparent 100%);opacity:.7;filter:blur(.2px)}
+.count{margin-bottom:10px}
+
+
+
+
+
+
+
+
+
+
+
+.shelf-tape.archive .edge-art{filter:hue-rotate(-32deg) saturate(.83) brightness(.97)}
+.shelf-tape.archive .spine strong{letter-spacing:-.015em}
+
+@media(max-width:680px){
+  .section-head{gap:12px;align-items:flex-start;flex-direction:column}
+  .count{margin-bottom:0}
+  .library-kicker{font-size:10px;letter-spacing:.19em;padding:4px 10px}
+  .library-main::after{height:10px;margin-top:6px}
+  
+  
+  
+  
+  
+  
+}
+@media(max-width:355px){
+  .library-kicker{font-size:9px;letter-spacing:.16em}
+  
+  
+  
+}
+
+/* Hanging greenhouse sign: decorative transparent art, real bilingual heading. */
+.library{padding-top:clamp(12px,2.1vw,27px)}
+.section-head.hanging-heading{display:flex;flex-direction:column;align-items:center;gap:0;padding:0 0 14px;position:relative;text-shadow:none}
+.hanging-sign{width:min(94%,940px);position:relative;container-type:inline-size;isolation:isolate;--chain-gap:clamp(12px,2.1vw,27px);}
+.sign-art{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(0 10px 12px #080409a0);pointer-events:none;user-select:none;}
+.sign-chain{position:absolute;z-index:0;top:calc(-1 * var(--chain-gap) - 6px);height:calc(var(--chain-gap) + 24% + 7px);width:clamp(9px,1.65vw,18px);background:url('./assets/sign-chain.svg') repeat-y center top;background-size:100% auto;filter:drop-shadow(2px 3px 2px #090508);}
+.sign-chain-left{left:16.5%;transform:translateX(-50%)}.sign-chain-right{left:81.7%;transform:translateX(-50%)}
+.sign-title{position:absolute;z-index:2;inset:30% 20% 28% 20%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,.9vw,11px);text-align:center;pointer-events:none;}
+.sign-kicker{display:block;max-width:100%;font:600 clamp(7px,1.02vw,12px)/1.15 var(--mono);font-size:clamp(6px,1.25cqw,12px);letter-spacing:.16em;text-transform:uppercase;color:#d4ad8e;text-shadow:0 1px 3px #160910;}
+.sign-main{font:italic 600 clamp(18px,3.8vw,48px)/.99 var(--serif);font-size:clamp(17px,5.05cqw,48px);letter-spacing:-.032em;color:#f3dcc3;text-shadow:0 2px 1px #351820,0 0 14px #c4648a70;}
+.sign-rule{display:flex;width:62%;align-items:center;gap:6px;color:#dab390;font-size:clamp(8px,1.1cqw,13px);line-height:1;}
+.sign-rule::before,.sign-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d8aa8a);}.sign-rule::after{transform:rotate(180deg)}
+.hanging-heading .count{align-self:flex-end;margin:0 4px 0 0;}
+@media(max-width:680px){.section-head.hanging-heading{padding-bottom:10px}.hanging-sign{width:100%;}.sign-title{inset:27% 18% 24%;gap:3px}.sign-kicker{font-size:clamp(6px,1.9cqw,9px);letter-spacing:.08em}.sign-main{font-size:clamp(16px,5.25cqw,30px);line-height:1.04}.sign-rule{display:none}.hanging-heading .count{font-size:.66rem;}}
+@media(max-width:355px){.sign-title{inset:25% 19% 23%;gap:2px}.sign-main{font-size:clamp(15px,5.7cqw,20px)}.sign-kicker{font-size:6px}}
+
+/* Bronze greenhouse moulding, matched to the suspended wooden sign. */
+.hero{border:0;border-radius:13px;box-shadow:0 12px 35px #08040990,0 0 0 1px #4c292e;background-color:#21131d}
+.hero::after,.shelf-preview::after{border:64px solid transparent;border-image:url('./assets/bronze-frame.svg') 76 stretch;opacity:1;inset:0;filter:drop-shadow(0 2px 2px #090508b0);z-index:3;pointer-events:none}
+.hero .identity{position:relative;z-index:1}
+.shelf-preview{border-radius:8px;box-shadow:inset 0 0 25px #060408,0 3px 10px #050307;}
+.shelf-preview::after{border-width:34px;opacity:.92;z-index:2}
+.greenhouse-shelf{border-color:#9c7355;}
+@media(max-width:680px){.hero::after{border-width:42px}.hero{border-radius:9px}.shelf-preview::after{border-width:26px}}
+@media(max-width:355px){.hero::after{border-width:34px}.shelf-preview::after{border-width:22px}}
+
+.hero{background-color:#15121b}.hero .playback{right:25px;bottom:22px}@media(max-width:680px){.hero .playback{right:20px;top:17px;bottom:auto}}
+
+/* Header of the greenhouse: aged lacquer, antique brass and matching engraving. */
+.mast{position:sticky;top:7px;isolation:isolate;z-index:8;height:66px;margin:9px 0 11px;padding:5px clamp(13px,2.1vw,27px);gap:12px;pointer-events:none;border:0;border-radius:10px;background:linear-gradient(90deg,#2c1722f2,#301c27ec 37%,#1d151dec 72%,#2c1722f2),url('./assets/wood-grain.webp') center/460px auto;box-shadow:0 6px 18px #090508b0,inset 0 0 19px #070408a0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:24px solid transparent;border-image:url('./assets/bronze-frame.svg') 76 stretch;filter:drop-shadow(0 1px 1px #0e080a);}
+.mast .wordmark{display:flex;flex:0 1 auto;min-width:0;gap:10px;color:#f0d7b8;font:italic 600 clamp(21px,2.6vw,32px)/1 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 2px #10090c,0 0 12px #bc76943d;white-space:nowrap;transition:filter .25s ease;}
+.mast .wordmark img{width:45px;height:45px;flex:none;border-radius:0;filter:drop-shadow(0 2px 3px #090509);}
+.mast-name em{font-weight:600;color:#e3b2ca;}
+.mast-ornament{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:min(28%,280px);pointer-events:none;color:#c69a72;opacity:.76;}
+.mast-ornament i{height:1px;flex:1;background:linear-gradient(90deg,transparent,#9c6c53 60%,#dfb185);}
+.mast-ornament i:last-child{transform:rotate(180deg)}.mast-ornament b{font:400 18px/1 Georgia,serif;color:#d9ad98;text-shadow:0 0 10px #d680aa}
+.mast .lang{position:relative;flex:none;min-height:44px;min-width:110px;padding:5px 11px;gap:4px;justify-content:center;isolation:isolate;border:1px solid #aa7959;border-radius:7px;background:linear-gradient(145deg,#53303b,#24151d 55%,#3b2229);box-shadow:inset 0 0 0 2px #1a1017,inset 0 0 0 3px #956d4b68,0 3px 6px #090508a0;color:#bba18d;font:600 12px/1 var(--mono);transition:border-color .2s,filter .2s;}
+.mast .lang span{display:grid;place-items:center;min-width:31px;height:27px;border:1px solid transparent;border-radius:3px;}
+.mast .lang i{font-size:7px;color:#bd8e68;text-shadow:0 1px 1px #080507;}
+html[lang=ru] .mast .lang [lang=ru],html[lang=en] .mast .lang [lang=en]{color:#ffe7ca;text-decoration:none;background:linear-gradient(150deg,#75434c,#3a202e);border-color:#b98768;box-shadow:inset 0 1px 2px #ddb38c26,0 2px 3px #0d070a;}
+@media(hover:hover){.mast .wordmark:hover,.mast .lang:hover{filter:brightness(1.18)}.mast .lang:hover{border-color:#e4bb91}}
+@media(max-width:680px){.mast{height:60px;top:4px;margin:5px 0 8px;padding:5px 11px;gap:6px;border-radius:8px}.mast::after{border-width:19px}.mast .wordmark{gap:7px;font-size:clamp(19px,5.6vw,24px)}.mast .wordmark img{width:38px;height:38px}.mast-ornament{display:none}.mast .lang{min-width:90px;padding:3px 7px;gap:3px;font-size:11px}.mast .lang span{min-width:27px;height:26px}}
+@media(max-width:355px){.mast{padding-inline:8px}.mast .wordmark{gap:5px;font-size:18px}.mast .wordmark img{width:33px;height:33px}.mast .lang{min-width:81px;padding-inline:5px}.mast .lang span{min-width:24px}}
+
+
+/* A quiet masthead and a softly luminous cassette label. */
+.mast{height:60px;margin:6px 0 10px;padding:0 3px;top:5px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.mast::after{content:none;}
+.mast .wordmark{font-size:clamp(20px,2.1vw,27px);gap:8px;padding:4px 9px 4px 3px;border-radius:8px;background:linear-gradient(90deg,#120d16a8,#120d1600);color:#e5cdb9;text-shadow:0 2px 6px #100a12,0 0 9px #0e0812;}
+.mast .wordmark img{width:34px;height:34px;opacity:.87;}
+.mast .lang{min-width:88px;min-height:44px;padding:4px 8px;gap:3px;border:1px solid #aa79594f;border-radius:7px;background:#1a121bb5;box-shadow:0 2px 7px #09050850;color:#bba18d;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);}
+.mast .lang span{min-width:28px;height:26px;}
+html[lang=ru] .mast .lang [lang=ru],html[lang=en] .mast .lang [lang=en]{background:#91624726;border-color:transparent;box-shadow:none;color:#f5dbc0;text-shadow:0 0 7px #dca07c65;}
+.mast .lang i{opacity:.55;}
+.channel-tape{width:min(100%,228px);color:#ecd1b9;box-shadow:0 4px 13px #09060d80;transition:transform .28s var(--ease),filter .28s ease,box-shadow .28s ease;isolation:isolate;}
+.channel-shell{filter:brightness(.79) saturate(.82);transition:filter .28s ease;}
+.channel-tape::before{content:"";position:absolute;z-index:1;inset:24.1% 25.2% 22.4% 25.2%;border-radius:3% / 6%;background:radial-gradient(ellipse at 50% 45%,#4e283bd9,#261821f5 90%);border:1px solid #b88d784f;box-shadow:inset 0 0 12px #160e1b;pointer-events:none;}
+.channel-label{z-index:2;inset:25% 26% 23%;gap:3px;padding:3px 4px;text-shadow:0 1px 2px #1a1016,0 0 8px #d9a0b85c;transition:color .28s ease,text-shadow .28s ease;}
+.channel-label svg{width:15px;height:15px;color:#dab38d;filter:drop-shadow(0 0 4px #d1a18378);stroke-width:1.35;}
+.channel-label strong{max-width:100%;font:italic 600 clamp(14px,1.45vw,18px)/1.07 var(--serif);letter-spacing:-.025em;}
+@media(hover:hover) and (pointer:fine){.channel-tape:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0a050dc0,0 0 13px #bf80b129;}.channel-tape:hover .channel-shell{filter:brightness(.98) saturate(.88);}.channel-tape:hover .channel-label{color:#ffe7d2;text-shadow:0 1px 2px #1a1016,0 0 10px #e6b1c88c;}}
+.channel-tape:focus-visible .channel-label{color:#ffe7d2;text-shadow:0 0 9px #e6b1c8a0;}
+@media(max-width:680px){.mast{height:53px;margin:4px 0 7px;padding:0 2px;}.mast .wordmark{font-size:21px;gap:6px;}.mast .wordmark img{width:31px;height:31px;}.mast .lang{min-width:78px;padding-inline:5px;}.mast .lang span{min-width:25px;}.channel-tape{width:min(100%,218px);}.channel-label strong{font-size:17px;}}
+@media(max-width:355px){.mast .wordmark{font-size:19px;}.mast .wordmark img{width:28px;height:28px;}.channel-tape{width:min(100%,196px);}.channel-label strong{font-size:15px;}}
+@media(prefers-reduced-motion:reduce){.channel-tape,.channel-shell,.channel-label{transition:none!important;}.channel-tape:hover{transform:none;}}
+
+
+/* Static masthead and gentle, continuous cassette illumination. */
+.mast{position:relative;top:auto;bottom:auto;}
+.scene video{pointer-events:none;}
+.channel-tape{animation:tape-afterglow 5.6s ease-in-out infinite;}
+.channel-label{animation:label-afterglow 5.6s ease-in-out infinite;}
+@keyframes tape-afterglow{
+  0%,100%{box-shadow:0 4px 13px #09060d80,0 0 8px #b57b9e19;}
+  50%{box-shadow:0 4px 13px #09060d80,0 0 16px #cf91ba49;}
+}
+@keyframes label-afterglow{
+  0%,100%{text-shadow:0 1px 2px #1a1016,0 0 5px #d9a0b83b;}
+  50%{text-shadow:0 1px 2px #1a1016,0 0 11px #e6b1c890;}
+}
+@media(hover:hover) and (pointer:fine){
+ .channel-tape:hover,.channel-tape:focus-visible{animation:none;box-shadow:0 6px 16px #0a050dc0,0 0 17px #cf91ba60;}
+ .channel-tape:hover .channel-label,.channel-tape:focus-visible .channel-label{animation:none;}
+}
+@media(prefers-reduced-motion:reduce){.channel-tape,.channel-label{animation:none!important;}}
+
+/* Stable cassette stage: all four previews share the same layout tracks.
+   Inactive panels take part in sizing but remain invisible and noninteractive. */
+#tape-player{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-content:stretch;align-items:stretch}
+#tape-player>.readout{grid-column:1;grid-row:1}
+#tape-player>.sheet{grid-column:1;grid-row:2;min-width:0;align-self:stretch}
+#tape-player>.sheet[hidden]{display:block!important;visibility:hidden;pointer-events:none;animation:none!important}
+#tape-player .display-link{width:100%;min-width:0}
+#tape-player .tape-body{width:94%;height:100%;min-width:0;min-height:0;max-height:100%;object-fit:contain;object-position:center}
+#tape-player .caption-title{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+#tape-player .caption p{min-height:0}
+@supports(grid-template-rows:subgrid){
+ #tape-player{grid-template-rows:auto auto auto auto auto}
+ #tape-player>.sheet,#tape-player>.sheet[hidden]{display:grid!important;grid-row:2 / 6;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+ #tape-player .display-link{grid-row:1}
+ #tape-player .caption{display:grid;grid-row:2 / 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+ #tape-player .caption-title{display:grid;grid-row:1 / 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);gap:3px}
+ #tape-player .caption-title h3{grid-row:1;align-self:start}
+ #tape-player .caption-title small{grid-row:2;align-self:start}
+ #tape-player .caption p{grid-row:3;align-self:start}
+}
+
+
+/* --- Refined hero logo and telegram cassette label --- */
+#name{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;white-space:normal;isolation:isolate;filter:drop-shadow(0 10px 18px #10081465)}
+#name .title-top{display:block;position:relative;font:650 clamp(4rem,6.7vw,6.45rem)/.88 var(--sans);letter-spacing:-.092em;color:#fff7fb;text-shadow:0 2px 3px #180d17,0 0 16px #f4d2f13d;}
+#name .title-bottom{display:block;position:relative;font:italic 600 clamp(4.12rem,7.05vw,6.92rem)/.89 var(--serif);letter-spacing:-.084em;
+background:linear-gradient(180deg,#f8dffd 0%,#efc6ff 34%,#dca9f3 70%,#c987df 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:none;filter:drop-shadow(0 2px 0 #2f1738) drop-shadow(0 0 12px #d48ee64a);}
+#name::before{content:"";position:absolute;left:-10px;top:-14px;width:clamp(24px,2.3vw,36px);height:clamp(24px,2.3vw,36px);background:radial-gradient(circle at 50% 50%,#f0d5ff 0 16%,transparent 19%),radial-gradient(circle at 50% 50%,#f0d5ff22 0 54%,transparent 62%);opacity:.9;filter:blur(.2px)}
+#name::after{content:"";position:absolute;left:3px;bottom:-6px;width:min(92%,285px);height:10px;background:linear-gradient(90deg,transparent 0,#daa0ea2d 16%,#daa0ea78 48%,#daa0ea2d 82%,transparent 100%);filter:blur(2px);opacity:.95}
+.title-glow{position:absolute;inset:auto 0 -18px 10px;height:30px;background:radial-gradient(ellipse at center,#bf62d55c 0,#7a2f8d2e 42%,transparent 72%);filter:blur(9px);z-index:-1;pointer-events:none}
+
+.channel-tape{width:min(100%,236px)}
+.channel-tape::before{inset:24.7% 25.6% 22.8% 25.6%;border-radius:4% / 8%;background:
+linear-gradient(180deg,#6f5050 0,#5a3d44 3px,#3b2431 22%,#251922 100%);
+border:1px solid #c39a8552;box-shadow:inset 0 1px 0 #f3d7bc12,inset 0 0 14px #160d17,0 0 0 1px #3d2330}
+.channel-label{inset:26.3% 28% 24.2%;gap:1px;padding:2px 4px;color:#ecd8c4;text-shadow:0 1px 2px #140d12,0 0 9px #dcb28d42}
+.channel-label svg{display:none}
+.channel-kicker{display:block;font:600 clamp(8px,.82vw,10px)/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:#c9a484;opacity:.92;margin-bottom:2px}
+.channel-label strong{display:block;max-width:100%;font:italic 600 clamp(16px,1.58vw,20px)/1.03 var(--serif);letter-spacing:-.028em;color:#f1dfcd}
+.channel-flourish{display:block;font-size:10px;line-height:1;color:#d7b18f;opacity:.9;margin-top:3px;text-shadow:0 0 8px #e7b8a25c}
+.channel-shell{filter:brightness(.76) saturate(.82) contrast(1.02)}
+@media(hover:hover) and (pointer:fine){
+  .channel-tape:hover .channel-label{color:#ffead6;text-shadow:0 1px 2px #1a1016,0 0 10px #e6c1a08f}
+  .channel-tape:hover .channel-flourish{color:#f0c9a8}
+}
+
+@media(max-width:680px){
+  #name .title-top{font-size:clamp(3.2rem,13vw,5rem)}
+  #name .title-bottom{font-size:clamp(3.35rem,13.9vw,5.3rem)}
+  #name::before{left:-6px;top:-10px;width:26px;height:26px}
+  #name::after{width:min(90%,214px);bottom:-5px;height:8px}
+  .title-glow{inset:auto 0 -13px 8px;height:24px}
+  .channel-tape{width:min(100%,214px)}
+  .channel-label strong{font-size:17px}
+  .channel-kicker{font-size:8px}
+}
+@media(max-width:355px){
+  .channel-tape{width:min(100%,198px)}
+  .channel-label strong{font-size:15px}
+  .channel-kicker{font-size:7px;letter-spacing:.18em}
+}
