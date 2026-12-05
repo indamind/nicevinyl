@@ -1,5 +1,5 @@
 (() => {
-  const video = document.querySelector('video');
+  const scene = document.querySelector('.scene');
   const toggle = document.querySelector('.lang');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const translation = [...document.querySelectorAll('[data-en]')].map(node => ({
@@ -35,20 +35,15 @@
   translate();
 
 
-  // The television is decorative: no on-page playback controls.
+  // Pause only the decorative overlay when it is off-screen or the tab is hidden.
   let onScreen = true;
-  function sync() {
-    if (!reducedMotion.matches && onScreen && !document.hidden) {
-      video.muted = true;
-      video.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
-    } else video.pause();
-  }
-  video.addEventListener('contextmenu', event => event.preventDefault());
+  function sync() { scene.dataset.idle = String(!onScreen || document.hidden || reducedMotion.matches); }
   reducedMotion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(video);
-  } else sync();
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(scene);
+  }
+  sync();
   const tapes = [...document.querySelectorAll('[data-tape]')];
   const sheets = [...document.querySelectorAll('[data-sheet]')];
   const readout = document.querySelector('.shelf-preview output');
