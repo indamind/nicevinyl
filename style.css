@@ -570,19 +570,15 @@ border:1px solid #c39a8552;box-shadow:inset 0 1px 0 #f3d7bc12,inset 0 0 14px #16
   .channel-tape,.channel-tape::before{animation:none!important;transform:none!important;transition:none!important}
 }
 
-/* High-resolution original artwork; CRT effects never touch the television casing. */
+/* Original high-resolution art with the supplied VHS video over the CRT glass. */
 .scene{container-type:size;--scene-x:68%;--scene-y:46%;}
-.scene-art{position:absolute;left:var(--scene-x);top:var(--scene-y);width:max(100cqw,150cqh);height:max(100cqh,66.6666667cqw);transform:translate(calc(-1 * var(--scene-x)),calc(-1 * var(--scene-y)));pointer-events:none;}
-.scene-still,.crt-fx{position:absolute;inset:0;display:block;width:100%;height:100%;}
-.scene-still{object-fit:fill;}
-.crt-fx{overflow:hidden;pointer-events:none;}
-.crt-lines{opacity:.17;}
-.crt-beam{opacity:0;animation:crt-sweep 8s linear infinite;}
-.crt-tear{opacity:0;animation:crt-tear 11s linear infinite;}
-.crt-flicker{opacity:0;animation:crt-flicker 9s linear infinite;}
-@keyframes crt-sweep{0%,55%{transform:translateY(-25px);opacity:0}57%{opacity:.65}78%{transform:translateY(270px);opacity:.65}80%,100%{transform:translateY(280px);opacity:0}}
-@keyframes crt-tear{0%,73%,75%,77%,100%{opacity:0;transform:translateX(0)}74%{opacity:.45;transform:translateX(4px)}76%{opacity:.24;transform:translateX(-3px)}}
-@keyframes crt-flicker{0%,34%,36%,39%,100%{opacity:0}35%{opacity:.055}37%{opacity:.025}}
-.scene[data-idle=true] .crt-fx *{animation-play-state:paused;}
+.scene-art{position:absolute;left:var(--scene-x);top:var(--scene-y);width:max(100cqw,150cqh);height:max(100cqh,66.6666667cqw);transform:translate(calc(-1 * var(--scene-x)),calc(-1 * var(--scene-y)));pointer-events:none;isolation:isolate;}
+.scene-still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;}
+.crt-overlay{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.72;clip-path:polygon(49.219% 16.602%, 49.839% 15.985%, 50.594% 15.405%, 51.483% 14.862%, 52.507% 14.355%, 53.664% 13.885%, 54.956% 13.452%, 56.382% 13.055%, 57.943% 12.695%, 59.886% 12.344%, 61.808% 12.073%, 63.711% 11.880%, 65.592% 11.768%, 67.454% 11.734%, 69.295% 11.780%, 71.116% 11.905%, 72.917% 12.109%, 74.786% 12.210%, 76.489% 12.415%, 78.025% 12.723%, 79.395% 13.135%, 80.597% 13.651%, 81.632% 14.270%, 82.501% 14.993%, 83.203% 15.820%, 83.577% 16.425%, 83.919% 17.163%, 84.229% 18.036%, 84.505% 19.043%, 84.749% 20.184%, 84.961% 21.460%, 85.140% 22.870%, 85.286% 24.414%, 85.404% 27.936%, 85.498% 31.470%, 85.567% 35.016%, 85.612% 38.574%, 85.632% 42.145%, 85.628% 45.728%, 85.600% 49.323%, 85.547% 52.930%, 85.480% 54.056%, 85.343% 55.090%, 85.138% 56.033%, 84.863% 56.885%, 84.519% 57.645%, 84.106% 58.313%, 83.624% 58.890%, 83.073% 59.375%, 81.897% 59.875%, 80.452% 60.303%, 78.739% 60.657%, 76.758% 60.938%, 74.508% 61.145%, 71.989% 61.279%, 69.202% 61.340%, 66.146% 61.328%, 63.452% 61.292%, 60.970% 61.182%, 58.700% 60.999%, 56.641% 60.742%, 54.793% 60.413%, 53.158% 60.010%, 51.733% 59.534%, 50.521% 58.984%, 49.813% 58.685%, 49.186% 58.276%, 48.641% 57.758%, 48.177% 57.129%, 47.795% 56.390%, 47.493% 55.542%, 47.274% 54.584%, 47.135% 53.516%, 46.993% 50.940%, 46.891% 48.291%, 46.830% 45.569%, 46.810% 42.773%, 46.830% 39.905%, 46.891% 36.963%, 46.993% 33.948%, 47.135% 30.859%, 47.253% 28.500%, 47.412% 26.306%, 47.611% 24.277%, 47.852% 22.412%, 48.132% 20.712%, 48.454% 19.177%, 48.816% 17.807%);}
+.scene .crt-video{position:absolute;display:block;left:46.5%;top:11.5%;width:39.5%;height:50.5%;object-fit:cover;object-position:center;pointer-events:none;}
+.scene[data-idle=true] .crt-overlay{opacity:0;}
 @media(max-width:680px){.scene{--scene-x:65%;--scene-y:25%;}}
-@media(prefers-reduced-motion:reduce){.crt-fx{display:none;}}
+@media(prefers-reduced-motion:reduce){.crt-overlay{display:none;}}
+
+.channel-tape::before{top:auto;inset-inline:8%;border:0;box-shadow:none;}
+.channel-tape:hover,.channel-tape:active,.channel-tape:focus-visible{box-shadow:none;}

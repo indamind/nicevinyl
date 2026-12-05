@@ -37,7 +37,13 @@
 
   // Pause only the decorative overlay when it is off-screen or the tab is hidden.
   let onScreen = true;
-  function sync() { scene.dataset.idle = String(!onScreen || document.hidden || reducedMotion.matches); }
+  const overlay = scene.querySelector('.crt-video');
+  function sync() {
+    const idle = !onScreen || document.hidden || reducedMotion.matches;
+    scene.dataset.idle = String(idle);
+    if (idle) overlay.pause();
+    else { overlay.muted = true; overlay.play().catch(() => { scene.dataset.idle = 'true'; }); }
+  }
   reducedMotion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {
