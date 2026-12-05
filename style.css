@@ -505,12 +505,70 @@ border:1px solid #c39a8552;box-shadow:inset 0 1px 0 #f3d7bc12,inset 0 0 14px #16
 .title-glow{bottom:-9px;opacity:.7}
 
 /* Integrated Telegram artwork: one image, one animation surface. */
-.channel-tape::before,.channel-tape::after{content:none!important;display:none!important}
-.channel-tape{background:none;box-shadow:none;border:0;animation:tape-unified-glow 5.6s ease-in-out infinite,telegram-idle 4.8s ease-in-out infinite;transform-origin:center;transition:filter .25s ease;filter:brightness(.92);}
-.channel-tape .channel-shell,.channel-tape:hover .channel-shell{filter:none;transition:none;pointer-events:none;}
-@keyframes tape-unified-glow{0%,100%{box-shadow:0 4px 12px #09060d70,0 0 7px #c797ba18}50%{box-shadow:0 4px 12px #09060d70,0 0 16px #c797ba45}}
-.channel-tape:hover,.channel-tape:focus-visible,.channel-tape:active{animation:tape-unified-glow 5.6s ease-in-out infinite,telegram-idle 4.8s ease-in-out infinite;animation-play-state:paused;filter:brightness(1.06);transform:none;}
-@media(prefers-reduced-motion:reduce){.channel-tape{animation:none!important;transform:none!important;transition:none!important}}
+.channel-tape::after{content:none!important;display:none!important}
+.channel-tape{
+  background:none;
+  box-shadow:none;
+  border:0;
+  position:relative;
+  isolation:isolate;
+  animation:telegram-idle 4.8s ease-in-out infinite;
+  transform-origin:center;
+  transition:filter .25s ease, transform .25s ease;
+  filter:none;
+}
+.channel-tape::before{
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  z-index:0;
+  left:8%;
+  right:8%;
+  bottom:6%;
+  height:34%;
+  border-radius:999px;
+  background:radial-gradient(ellipse at center,
+    rgba(219,169,116,.18) 0%,
+    rgba(178,116,194,.14) 28%,
+    rgba(119,63,142,.10) 48%,
+    rgba(61,29,74,0) 74%);
+  filter:blur(15px);
+  opacity:.66;
+  transform:translateY(8px) scaleX(.92);
+  pointer-events:none;
+  animation:tape-halo 5.6s ease-in-out infinite;
+}
+.channel-tape .channel-shell,
+.channel-tape:hover .channel-shell{
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 8px 12px rgba(8,4,12,.52)) drop-shadow(0 0 5px rgba(210,155,195,.16));
+  transition:filter .25s ease, transform .25s ease;
+  pointer-events:none;
+}
+@keyframes tape-halo{
+  0%,100%{opacity:.48;transform:translateY(9px) scaleX(.88)}
+  50%{opacity:.82;transform:translateY(7px) scaleX(.96)}
+}
+.channel-tape:hover,.channel-tape:focus-visible,.channel-tape:active{
+  animation:telegram-idle 4.8s ease-in-out infinite;
+  animation-play-state:paused;
+  transform:none;
+}
+.channel-tape:hover::before,
+.channel-tape:focus-visible::before,
+.channel-tape:active::before{
+  animation-play-state:paused;
+  opacity:.76;
+}
+.channel-tape:hover .channel-shell,
+.channel-tape:focus-visible .channel-shell,
+.channel-tape:active .channel-shell{
+  filter:drop-shadow(0 9px 14px rgba(8,4,12,.58)) drop-shadow(0 0 8px rgba(231,186,121,.28));
+}
+@media(prefers-reduced-motion:reduce){
+  .channel-tape,.channel-tape::before{animation:none!important;transform:none!important;transition:none!important}
+}
 
 /* High-resolution original artwork; CRT effects never touch the television casing. */
 .scene{container-type:size;--scene-x:68%;--scene-y:46%;}
