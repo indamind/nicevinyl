@@ -318,7 +318,7 @@
 @media(max-width:355px){.sign-title{inset:25% 19% 23%;gap:2px}.sign-main{font-size:clamp(15px,5.7cqw,20px)}.sign-kicker{font-size:6px}}
 
 /* Bronze greenhouse moulding, matched to the suspended wooden sign. */
-.hero{border:0;border-radius:13px;box-shadow:0 12px 35px #08040990,0 0 0 1px #4c292e;background-color:#21131d}
+.hero{border:0;border-radius:13px;box-shadow:0 12px 35px #08070890;background-color:#21131d}
 .hero::after,.shelf-preview::after{border:64px solid transparent;border-image:url('./assets/bronze-frame.svg') 76 stretch;opacity:1;inset:0;filter:drop-shadow(0 2px 2px #090508b0);z-index:3;pointer-events:none}
 .hero .identity{position:relative;z-index:1}
 .shelf-preview{border-radius:8px;box-shadow:inset 0 0 25px #060408,0 3px 10px #050307;}
@@ -450,3 +450,56 @@ border:1px solid #c39a8552;box-shadow:inset 0 1px 0 #f3d7bc12,inset 0 0 14px #16
   .channel-label strong{font-size:15px}
   .channel-kicker{font-size:7px;letter-spacing:.18em}
 }
+
+/* Restore the original cassette selection lamps. */
+.shelf-tape .selection-lamp{width:9px;height:9px;min-width:9px;margin:0 4px;justify-self:end;align-self:center;border:1px solid #cbb6a7;border-radius:50%;background:#1b151d;box-shadow:none;transition:background .22s ease,box-shadow .22s ease;pointer-events:none}
+.shelf-tape[aria-pressed="true"] .selection-lamp{background:#f5dcff;border-color:#f5dcff;box-shadow:0 0 5px 2px #e4b7f0a0,0 0 13px 3px #d79ee970}
+.shelf-tape[aria-pressed="true"]{box-shadow:0 0 0 1px #d2a7d6,0 5px 8px #000b,0 0 12px #b973b640}
+.shelf-tape{font:inherit;color:inherit;cursor:pointer;text-align:left;}
+/* Occasional tiny nudge; the existing soft illumination continues independently. */
+.channel-tape{animation:tape-afterglow 5.6s ease-in-out infinite,channel-nudge 15s ease-in-out infinite;transform-origin:center center}
+@keyframes channel-nudge{0%,84%,100%{transform:translateX(0) rotate(0)}85%{transform:translateX(-1px) rotate(-.65deg)}86%{transform:translateX(1px) rotate(.65deg)}87%{transform:translateX(-.8px) rotate(-.35deg)}88%{transform:translateX(.5px) rotate(.2deg)}89%,99%{transform:translateX(0) rotate(0)}}
+@media(hover:hover) and (pointer:fine){.channel-tape:hover,.channel-tape:focus-visible{animation:none}}
+@media(prefers-reduced-motion:reduce){.channel-tape,.channel-label{animation:none!important}.shelf-tape .selection-lamp{transition:none}}
+
+/* Keep the greenhouse artwork at viewport scale, independently of page length. */
+.scenery{position:fixed;inset:0;width:100%;height:100%;height:100lvh;object-fit:cover;object-position:50% 45%;pointer-events:none;z-index:-2}
+@media(max-width:680px){.scenery{object-position:62% center;}}
+
+/* Latched physical cassette selector; previews share fixed layout tracks. */
+.shelf-tape,.shelf-tape:hover,.shelf-tape:active,.shelf-tape:focus-visible{transform:none!important;scale:none!important;translate:none!important;filter:none;transition:box-shadow .24s ease,border-color .24s ease;}
+.shelf-tape[aria-pressed="false"]{box-shadow:0 5px 5px #000b;}
+.shelf-tape[aria-pressed="true"],.shelf-tape[aria-pressed="true"]:hover,.shelf-tape[aria-pressed="true"]:active{box-shadow:0 0 0 1px #e0b7df,0 5px 8px #000b,0 0 12px #b973b640;}
+.shelf-tape:focus-visible{outline:2px solid #e8c9ef;outline-offset:3px;}
+#tape-player>.sheet{display:block;grid-column:1;grid-row:2;min-width:0;align-self:stretch;opacity:1;transform:none;animation:none!important;}
+#tape-player>.sheet[data-active="false"]{visibility:hidden!important;pointer-events:none;z-index:0;}
+#tape-player>.sheet[data-active="true"]{visibility:visible!important;pointer-events:auto;z-index:1;opacity:1;}
+@supports(grid-template-rows:subgrid){
+ #tape-player>.sheet{display:grid;grid-row:2 / 6;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);}
+}
+@media(prefers-reduced-motion:reduce){.shelf-tape{transition:none!important;}}
+
+/* Original VHS pointer, restored for all interactive controls. */
+@media (hover:hover) and (pointer:fine) {
+  a[href], button:not(:disabled), .shelf-tape, .shelf-tape * { cursor:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAABmJLR0QA/wD/AP+gvaeTAAADjUlEQVRIidWUS2xUZRTHf9+9U2bauX04b1qBpnX6mulEk+pCBCW+AgtiQissjdpgdAHhERKpxgVbdygYkZjowtLGpS58lICJSWUi825pi0HbYdpaO9h2pnFm7ucCKjOdqZ0KLPyvvnvO+c7vnJzvXJrrvVtaXO17eMBSzbXNGYP+V9CqOZ61mu2xP5Zmpx4ESAC4XZ4A4AMk8KWiqCdH48HR+wlS7vD8ALW1dQLYp+t6xO30fNRqa62/XyAVwKbZHwb2HD50hL17XyIWC4uFhYUuVPVNq2avrrY1XEkmE8v3DLKY7QpCvG612njt1V56eg4Il9NFOBw0pNPppww5efAhzU6NzexPJpPZ/wyqsZvn1OymE7quqz3d+1EVlfZ2Dz3d+4WmaQRDAVM2k3nekDO+Yq22L80tPnMVonIjILFycLs8AUVVfT9cHsZkNBYEzc/Pc+6Ts/Rf+AI9lwOISuR744nowIY6ArBqziek1B/bueNpnE5XQVBlZSXbn9zBiy/sZmQkxvR0wi4QPVbNsavclVDutib9ALFYtCgofjPOZ59/yjvvvk0weHXFLAGTUMT2xsZG03ogw8pBl7pfCIVoHkhKybHjh7l48XuklCvJhwVyICPk4C83YzfWAxSBlivqApXZP7OxWOQf28BgP0ND3wGMCuTHG02+ptwuT6C1wSdnry/Laz9NSl/T47p7s3fpEYe3+V5zGwo/hV/P5Xxj10Y4c/Y06VRKSMSxb/ovzxmN4qAU1JWdWciZinRmwLHLsQh5zxugxeV5S8Jpj8dLJBJGwNDgua/2VWvGaCAarJn9faaqXE6Dq2GpraVt2qTJzvqu+lRBRysPIhIJgxApPUevzVL78vDPwzUfnP+wCmD3zufWhXx96VsA85E3Djl9nkcPAOeV/IDliroAkAWQUh4fnwlPSCE3TyXiZXeSr+u/3jAj2AqrZjQ5+WPa7fJEBcyNJSJnSl2eTMZBQihUvG+dvo7bC1BCymqDhEu6LnopcaWzs52+k0fp6zuK19tWtq+oI4CUYjoRT/hTpevKK+hffqmlfEWgeHxtSCgU49Sp9wFJJDJStq8kqLg88VvT1m1LgPl2wuLZ3IUV+rbUN6QEYgpW7VEpxa/Eq5YXRWh0bMQ5OjFuXrewO2ra1pjydXQma8ybOixdllvrggBmhma0nKmiG2TxlNeQRJkwVegXLF2WW+Xe+X/pb189Z9ibaAwEAAAAAElFTkSuQmCC") 2 2,pointer; }
+  a[href] *, button:not(:disabled) * {cursor:inherit;}
+}
+
+/* A quiet golden imprint, with a gentle idle tremor. */
+.channel-label{inset:24.7% 25.6% 22.8% 25.6%;display:grid;place-items:center;gap:0;padding:0 3px;color:#edcc91;animation:telegram-gold 5.6s ease-in-out infinite;}
+.channel-label strong{font:italic 600 clamp(17px,1.6vw,21px)/1.1 var(--serif);letter-spacing:-.02em;color:inherit;white-space:nowrap;}
+.channel-tape{animation:tape-afterglow 5.6s ease-in-out infinite,telegram-idle 4.8s ease-in-out infinite;transform-origin:50% 50%;}
+@keyframes telegram-gold{0%,100%{text-shadow:0 1px 2px #1a1016,0 0 5px #d4a46748}50%{text-shadow:0 1px 2px #1a1016,0 0 10px #e8ba7980}}
+@keyframes telegram-idle{0%,78%,100%{transform:translateX(0) rotate(0)}80%{transform:translateX(-1px) rotate(-.8deg)}83%{transform:translateX(1px) rotate(.8deg)}86%{transform:translateX(-.8px) rotate(-.5deg)}89%{transform:translateX(.5px) rotate(.3deg)}92%{transform:translateX(0) rotate(0)}}
+@media(hover:hover) and (pointer:fine){.channel-tape:hover,.channel-tape:focus-visible{animation:none;transform:none}.channel-tape:hover .channel-label,.channel-tape:focus-visible .channel-label{color:#f5dba7;animation:none;text-shadow:0 1px 2px #1a1016,0 0 10px #e8ba7980}}
+.channel-tape:active{animation:none;transform:none}
+@media(max-width:680px){.channel-label strong{font-size:18px}}
+@media(max-width:355px){.channel-label strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.channel-tape,.channel-label{animation:none!important;transform:none!important}}
+
+/* Keep the complete italic glyphs and remove the stray decorative dot. */
+#name::before{content:none;display:none}
+#name .title-top{line-height:.96}
+#name .title-bottom{line-height:1.13;padding:0 .12em .04em 0;margin:0 -.12em 0 0;overflow:visible;letter-spacing:-.06em;}
+#name::after{bottom:0;z-index:-1;opacity:.55}
+.title-glow{bottom:-9px;opacity:.7}

@@ -54,15 +54,25 @@
   const readout = document.querySelector('.shelf-preview output');
   let selected = 0;
   function selectTape(i) {
-    if (i === selected) return;
+    if (!Number.isInteger(i) || i < 0 || i >= tapes.length) return;
     selected = i;
-    tapes.forEach((t,n) => t.dataset.selected = String(n === i));
-    sheets.forEach((s,n) => { s.hidden = n !== i; s.classList.toggle('reveal', n === i); });
-    readout.textContent = String(i+1).padStart(2,'0') + ' / 04';
+    tapes.forEach((t,n) => {
+      const active = n === i;
+      t.dataset.selected = String(active);
+      t.setAttribute('aria-pressed', String(active));
+    });
+    sheets.forEach((s,n) => {
+      const active = n === i;
+      s.dataset.active = String(active);
+      s.hidden = false;
+      s.inert = !active;
+      s.setAttribute('aria-hidden', String(!active));
+      s.classList.remove('reveal');
+    });
+    readout.textContent = String(i+1).padStart(2,'0') + ' / ' + String(tapes.length).padStart(2,'0');
   }
+  selectTape(0);
   tapes.forEach((t,i) => {
-    t.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') selectTape(i); });
-    t.addEventListener('focus', () => selectTape(i));
     t.addEventListener('click', () => selectTape(i));
   });
 })();
