@@ -52,13 +52,19 @@
     sheets.forEach((sheet, i) => {
       sheet.hidden = i !== current;
       sheet.classList.toggle('reveal', i === current);
-      keys[i].classList.toggle('active', i === current);
+      keys[i].setAttribute('aria-pressed', String(i === current));
     });
     readout.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
   }
+  const monitor = document.querySelector('.monitor');
   keys.forEach((key, i) => {
-    key.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') load(i); });
-    key.addEventListener('focus', () => load(i));
+    key.addEventListener('click', event => {
+      load(i);
+      if (event.detail && matchMedia('(max-width: 680px)').matches &&
+          monitor.getBoundingClientRect().bottom > window.innerHeight) {
+        monitor.scrollIntoView({block:'nearest', behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+      }
+    });
   });
   document.querySelector('.jog').hidden = false;
   for (const button of document.querySelectorAll('[data-step]')) {
