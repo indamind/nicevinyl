@@ -66,10 +66,6 @@
       }
     });
   });
-  document.querySelector('.jog').hidden = false;
-  for (const button of document.querySelectorAll('[data-step]')) {
-    button.addEventListener('click', () => load(current + Number(button.dataset.step)));
-  }
   load(0);
 
   let wanted = !reducedMotion.matches && stored('nicevinyl.play') !== 'off';
