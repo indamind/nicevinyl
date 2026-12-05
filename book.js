@@ -1,87 +1,92 @@
 (() => {
-  const pages = [...document.querySelectorAll('.leaf')];
-  const tabs = [...document.querySelectorAll('.tab')];
-  const ids = pages.map(page => page.id);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active;
-  function show(id, animate) {
-    if (!ids.includes(id) || active === id) return;
-    active = id;
-    for (const page of pages) {
-      page.hidden = page.id !== id;
-      page.classList.remove('turning');
-      if (!page.hidden && animate && !reduced.matches) page.classList.add('turning');
-    }
-    for (const tab of tabs) {
-      if (tab.dataset.page === id) tab.setAttribute('aria-current', 'page');
-      else tab.removeAttribute('aria-current');
-    }
+  const video = document.querySelector('video');
+  const playback = document.querySelector('#playback');
+  const toggle = document.querySelector('.lang');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const translation = [...document.querySelectorAll('[data-en]')].map(node => ({
+    node, ru: node.textContent, en: node.dataset.en
+  }));
+  const accessible = [...document.querySelectorAll('[data-aria-en]')].map(node => ({
+    node, ru: node.getAttribute('aria-label'), en: node.dataset.ariaEn
+  }));
+  function stored(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-  function scrollToBook() {
-    const target = matchMedia('(max-width:680px)').matches ? document.querySelector('.tabs') : document.querySelector('.cover');
-    target.scrollIntoView({block:'start', behavior:reduced.matches ? 'auto' : 'smooth'});
+  function remember(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* Browsing without storage */ }
   }
-  function restore() {
-    const id = location.hash.slice(1);
-    if (ids.includes(id)) { show(id, false); scrollToBook(); }
-    else if (!id) show('portrait', false);
+  let lang = stored('nicevinyl.lang') === 'en' ? 'en' : 'ru';
+  const description = document.querySelector('meta[name=description]');
+  const russianDescription = description.content;
+  function transport() {
+    const active = !video.paused;
+    playback.dataset.playing = String(active);
+    const text = lang === 'ru' ? (active ? 'Пауза' : 'Пуск') : (active ? 'Pause' : 'Play');
+    playback.querySelector('[data-play-label]').textContent = text;
+    playback.setAttribute('aria-label', lang === 'ru' ? (active ? 'Приостановить помехи' : 'Включить помехи') : (active ? 'Pause tape noise' : 'Play tape noise'));
   }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const id = link.hash.slice(1);
-    if (!ids.includes(id)) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    show(id, true);
-    if (!link.classList.contains('tab')) {
-      const tab = tabs.find(item => item.dataset.page === id);
-      tab.focus({preventScroll:true});
-      scrollToBook();
-    }
+  function translate() {
+    document.documentElement.lang = lang;
+    document.title = lang === 'ru' ? 'Nice Vinyl — Оранжерея VHS' : 'Nice Vinyl — VHS Greenhouse';
+    description.content = lang === 'ru' ? russianDescription : 'AI characters, lorebooks, and independent projects by Nice Vinyl.';
+    for (const item of translation) item.node.textContent = item[lang];
+    for (const item of accessible) item.node.setAttribute('aria-label', item[lang]);
+    toggle.title = lang === 'ru' ? 'Switch to English' : 'Переключить на русский';
+    toggle.setAttribute('aria-label', toggle.title);
+    transport();
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    lang = lang === 'ru' ? 'en' : 'ru';
+    remember('nicevinyl.lang', lang);
+    translate();
   });
-  window.addEventListener('popstate', restore);
-  window.addEventListener('hashchange', restore);
-  show(ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'portrait', false);
-})();
+  translate();
 
-(() => {
-  const posters = [
-    ['afterhours', 'После полуночи', 'Маскот достаёт светящуюся фиолетовую кассету.'],
-    ['butterfly', 'Живое досье', 'На краю архивной карточки сидит светящаяся бабочка.'],
-    ['print-1', 'Розовый сигнал', 'Девушка на троне в обрамлении строк кода.'],
-    ['print-2', 'Двойная экспозиция', 'За спиной маскота виден розовый силуэт-двойник.'],
-    ['print-3', 'Закрытая коллекция', 'Маскот на расколотом троне перед лентой Archive Only.'],
-    ['print-4', 'Сбой записи', 'Вокруг кресла рассыпаются пиксельные помехи и осколки.'],
-    ['print-5', 'На пьедестале', 'Девушка в чёрной куртке и сетчатых колготках на постаменте.'],
-    ['print-6', 'Между колонн', 'Маскот сидит среди тёмных колонн в малиновой подсветке.']
-  ];
-  const frame = document.querySelector('.frame');
-  const art = document.querySelector('#art');
-  const counter = document.querySelector('#count');
-  const title = document.querySelector('#track-name');
+  const keys = [...document.querySelectorAll('[data-key]')];
+  const sheets = [...document.querySelectorAll('[data-sheet]')];
+  const readout = document.querySelector('.readout output');
   let current = 0;
-  function step(delta) {
-    current = (current + delta + posters.length) % posters.length;
-    const [file, label, description] = posters[current];
-    const url = './assets/' + file + '.webp';
-    frame.href = url;
-    art.src = url;
-    art.alt = description;
-    title.textContent = label;
-    counter.textContent = String(current + 1).padStart(2, '0') + ' / 08';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      art.getAnimations().forEach(animation => animation.cancel());
-      art.animate([{opacity:.8,transform:'translateX(3px)'},{opacity:1,transform:'none'}], {duration:200});
-    }
+  function load(index) {
+    current = (index + sheets.length) % sheets.length;
+    sheets.forEach((sheet, i) => {
+      sheet.hidden = i !== current;
+      sheet.classList.toggle('reveal', i === current);
+      keys[i].classList.toggle('active', i === current);
+    });
+    readout.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(sheets.length).padStart(2, '0');
   }
-  document.querySelector('.controls').hidden = false;
-  document.querySelector('#prev').addEventListener('click', () => step(-1));
-  document.querySelector('#next').addEventListener('click', () => step(1));
-  document.querySelector('#portrait').addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
-    }
+  keys.forEach((key, i) => {
+    key.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') load(i); });
+    key.addEventListener('focus', () => load(i));
   });
+  document.querySelector('.jog').hidden = false;
+  for (const button of document.querySelectorAll('[data-step]')) {
+    button.addEventListener('click', () => load(current + Number(button.dataset.step)));
+  }
+  load(0);
+
+  let wanted = !reducedMotion.matches && stored('nicevinyl.play') !== 'off';
+  let onScreen = true;
+  function sync() {
+    if (wanted && onScreen && !document.hidden) video.play().catch(transport);
+    else video.pause();
+  }
+  playback.hidden = false;
+  playback.addEventListener('click', () => {
+    wanted = video.paused;
+    remember('nicevinyl.play', wanted ? 'on' : 'off');
+    sync();
+  });
+  video.addEventListener('play', transport);
+  video.addEventListener('pause', transport);
+  video.addEventListener('error', () => { playback.hidden = true; });
+  reducedMotion.addEventListener('change', () => {
+    wanted = !reducedMotion.matches && stored('nicevinyl.play') !== 'off';
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(video);
+  } else sync();
 })();
