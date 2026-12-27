@@ -67,13 +67,30 @@ main:has(.book.open) footer{visibility:visible;opacity:1;pointer-events:auto;tra
  footer:before{content:"";position:absolute;inset:auto 0 100%;height:var(--gap,0px)}
 }
 @media(prefers-reduced-motion:reduce){.lamp,.lamp:before{animation:none}footer,main:has(.book.open) footer{transition:none}}
+.film{position:absolute;inset:0;object-fit:cover;pointer-events:none;filter:none;opacity:0;transition:opacity .55s}
+.running .film{opacity:1}
+.running .lamp{display:none}
+@media(min-aspect-ratio:1331/1000){.running .votives{display:none}}
+.sound{position:absolute;top:4%;right:3%;z-index:2;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;color:#ffe4ad;background:none;border:0;font:inherit;cursor:pointer;text-shadow:0 2px 6px #000}
+.sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #100711)}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+.sound:is(:hover,:focus-visible){color:#fff3cb;text-shadow:0 0 9px #edba6d}
+.sound:focus-visible{outline:1px solid #e6bd77;outline-offset:1px;border-radius:4px}
+@media(max-aspect-ratio:4/5),(max-height:500px){.sound{top:1%}}
+@media(max-width:620px) and (min-aspect-ratio:4/5){.sound span{display:none}}
 </style>
 <main>
+<button type="button" class="sound" aria-pressed="false" aria-label="Включить музыку">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+<span data-en="Music">Музыка</span>
+</button>
+
 <a class="back" href="../index.html" data-en="← Tape library">← Видеотека</a>
 <header><h1 data-en="Visual novels">Новеллы</h1><small data-en="Abandoned gallery">Заброшенная галерея</small></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" edgeMode="duplicate"/></filter></svg>
 <div class="room">
 <img class="scenery" src="room.webp" alt="" fetchpriority="high">
+<video class="scenery film" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="./dusk.mp4"></video>
 <div class="lamp" aria-hidden="true"></div>
 <div class="votives">
 <i class="fire" style="--x:4.99%;--y:37.94%;--t:1.13s"></i>
@@ -149,5 +166,80 @@ document.addEventListener('pointerdown', event => {
 document.addEventListener('keydown', event => {
   if(event.key==='Escape'){reveal(null);document.activeElement.blur()}
 });
+const film = document.querySelector('.film');
+const sound = document.querySelector('.sound');
+const room = film.parentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+function runFilm(){
+  if (motion.matches || document.hidden) {
+    film.pause();
+    if (motion.matches) room.classList.remove('running');
+  } else film.play().catch(()=>{});
+}
+film.addEventListener('playing',()=>room.classList.add('running'));
+film.addEventListener('error',()=>room.classList.remove('running'));
+motion.addEventListener('change',runFilm);
+runFilm();
+
+const en = document.documentElement.lang === 'en';
+const preference = 'nicevinyl.gallery.music';
+let wanted = true, ctx, gain, source, loading;
+try { wanted = localStorage.getItem(preference)!=='off'; } catch {}
+function updateSound(){
+  const on = !!(wanted && source && ctx.state==='running');
+  sound.setAttribute('aria-pressed',String(on));
+  sound.title = on ? (en?'Mute music':'Выключить музыку') : (en?'Play music':'Включить музыку');
+  sound.setAttribute('aria-label',sound.title);
+}
+function playMusic(){
+  if(!wanted || document.hidden) return;
+  if(!ctx){
+    ctx = new AudioContext();
+    gain = ctx.createGain();
+    gain.gain.value = 0;
+    gain.connect(ctx.destination);
+    ctx.onstatechange = updateSound;
+  }
+  if(ctx.state !== 'running') ctx.resume().catch(updateSound);
+  if(!loading && !source){
+    loading = fetch('./dusk.flac').then(r=>{
+      if(!r.ok) throw Error('Music unavailable');
+      return r.arrayBuffer();
+    }).then(data=>ctx.decodeAudioData(data)).then(buffer=>{
+      source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(gain);
+      source.start();
+      updateSound();
+    }).catch(()=>{
+      loading = null;
+      sound.title = en?'Retry music':'Загрузить музыку ещё раз';
+    });
+  }
+  gain.gain.setTargetAtTime(.8,ctx.currentTime,.045);
+  updateSound();
+}
+sound.addEventListener('click',()=>{
+  wanted = sound.getAttribute('aria-pressed')!=='true';
+  try { localStorage.setItem(preference,wanted?'on':'off'); } catch {}
+  if(wanted) playMusic();
+  else gain.gain.setTargetAtTime(0,ctx.currentTime,.018);
+  updateSound();
+});
+function unlock(event){
+  if(sound.contains(event.target)) return;
+  if(!room.classList.contains('running')) runFilm();
+  if(wanted && (!source || ctx.state!=='running')) playMusic();
+}
+document.addEventListener('click',unlock);
+document.addEventListener('keydown',unlock);
+document.addEventListener('visibilitychange',()=>{
+  runFilm();
+  if(document.hidden) ctx?.suspend().catch(()=>{});
+  else if(wanted) playMusic();
+});
+updateSound();
+playMusic();
 </script>
 </html>
