@@ -1,6 +1,6 @@
 const film = document.querySelector('.film');
 const sound = document.querySelector('.sound');
-const room = film.parentElement;
+const room = film?.parentElement;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let filmLoading;
 async function loadFilm(){
@@ -14,6 +14,7 @@ async function loadFilm(){
   runFilm();
 }
 function runFilm(){
+  if(!film) return;
   if (motion.matches || document.hidden) {
     film.pause();
     if (motion.matches) room.classList.remove('running');
@@ -21,8 +22,8 @@ function runFilm(){
   else if(!filmLoading) filmLoading=loadFilm().catch(()=>{filmLoading=null});
 
 }
-film.addEventListener('playing',()=>room.classList.add('running'));
-film.addEventListener('error',()=>room.classList.remove('running'));
+film?.addEventListener('playing',()=>room.classList.add('running'));
+film?.addEventListener('error',()=>room.classList.remove('running'));
 motion.addEventListener('change',runFilm);
 runFilm();
 
@@ -48,7 +49,7 @@ function playMusic(){
   }
   if(ctx.state !== 'running') ctx.resume().catch(updateSound);
   if(!loading && !source){
-    loading = fetch(film.dataset.audio).then(r=>{
+    loading = fetch(sound.dataset.audio || film.dataset.audio).then(r=>{
       if(!r.ok) throw Error('Music unavailable');
       return r.arrayBuffer();
     }).then(data=>ctx.decodeAudioData(data)).then(buffer=>{
@@ -75,7 +76,7 @@ sound.addEventListener('click',()=>{
 });
 function unlock(event){
   if(sound.contains(event.target)) return;
-  if(!room.classList.contains('running')) runFilm();
+  if(room && !room.classList.contains('running')) runFilm();
   if(wanted && (!source || ctx.state!=='running')) playMusic();
 }
 document.addEventListener('click',unlock);
