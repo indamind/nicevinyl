@@ -57,6 +57,16 @@ footer small{color:#e0ba8a}
 @media(max-aspect-ratio:4/5){header{top:11%}.back{top:1%}footer{bottom:9%}}
 @media(max-height:500px){header{top:1%}footer{bottom:1%}footer a{padding:4px}h1{font-size:26px}.back{top:1%}}
 
+.lamp{position:absolute;left:91.03%;top:58.56%;width:18%;height:28%;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse,#fff5c3a6 0%,#ffb23569 22%,#ff8b282e 42%,transparent 70%);animation:lamplight 3.8s ease-in-out infinite}
+.lamp:before{content:"";position:absolute;left:47%;bottom:46%;width:6%;height:14%;border-radius:90% 15% 65% 45%;background:radial-gradient(ellipse at 50% 70%,#fffde1 15%,#ffcb59 50%,transparent 73%);filter:blur(.28cqh) drop-shadow(0 0 .75cqh #ffa631);transform-origin:bottom;animation:burn 1.63s ease-in-out infinite alternate}
+@keyframes lamplight{0%,100%{opacity:.52}18%{opacity:.87}26%{opacity:.61}41%{opacity:.97}54%{opacity:.66}60%{opacity:.8}79%{opacity:.42}87%{opacity:.74}}
+footer{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+main:has(.book.open) footer{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .32s}
+/* Keep a path from the book to its link only while the book is open. */
+@media(any-hover:hover){
+ footer:before{content:"";position:absolute;inset:auto 0 100%;height:var(--gap,0px)}
+}
+@media(prefers-reduced-motion:reduce){.lamp,.lamp:before{animation:none}footer,main:has(.book.open) footer{transition:none}}
 </style>
 <main>
 <a class="back" href="../index.html" data-en="← Tape library">← Видеотека</a>
@@ -64,6 +74,7 @@ footer small{color:#e0ba8a}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" edgeMode="duplicate"/></filter></svg>
 <div class="room">
 <img class="scenery" src="room.webp" alt="" fetchpriority="high">
+<div class="lamp" aria-hidden="true"></div>
 <div class="votives">
 <i class="fire" style="--x:4.99%;--y:37.94%;--t:1.13s"></i>
 <i class="fire" style="--x:7.84%;--y:31.13%;--t:.83s"></i>
@@ -86,16 +97,35 @@ try {
  }
 } catch {}
 const books = document.querySelectorAll('.book');
+const caption = document.querySelector('footer');
+const shelf = document.querySelector('.shelf');
+function measureGap() {
+  const gap = caption.getBoundingClientRect().top - shelf.getBoundingClientRect().bottom;
+  caption.style.setProperty('--gap', Math.max(0, gap - 4) + 'px');
+}
+const layout = new ResizeObserver(measureGap);
+layout.observe(shelf);
+layout.observe(caption);
+window.addEventListener('resize',measureGap);
+let closeTimer;
+function closeSoon() {
+  clearTimeout(closeTimer);
+  closeTimer = setTimeout(() => reveal(null), 200);
+}
 function reveal(active) {
+  clearTimeout(closeTimer);
   books.forEach(book => book.classList.toggle('open', book === active));
 }
 for(const book of books) {
   let touch = false;
+  book.addEventListener('focus', () => {
+    if(book.matches(':focus-visible') && !touch) reveal(book);
+  });
   book.addEventListener('pointerenter', event => {
     if(event.pointerType === 'mouse') reveal(book);
   });
   book.addEventListener('pointerleave', event => {
-    if(event.pointerType === 'mouse') book.classList.remove('open');
+    if(event.pointerType === 'mouse') closeSoon();
   });
   book.addEventListener('pointerdown', event => {touch = event.pointerType !== 'mouse'});
   book.addEventListener('click', event => {
@@ -106,8 +136,15 @@ for(const book of books) {
     touch = false;
   });
 }
+caption.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+caption.addEventListener('pointerleave', event => {
+  if(event.pointerType === 'mouse') closeSoon();
+});
+document.addEventListener('focusin', event => {
+  if(!event.target.closest('.book, footer')) reveal(null);
+});
 document.addEventListener('pointerdown', event => {
-  if(!event.target.closest('.book')) reveal(null);
+  if(!event.target.closest('.book, footer')) reveal(null);
 });
 document.addEventListener('keydown', event => {
   if(event.key==='Escape'){reveal(null);document.activeElement.blur()}
