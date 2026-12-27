@@ -67,10 +67,24 @@ main:has(.book.open) footer{visibility:visible;opacity:1;pointer-events:auto;tra
  footer:before{content:"";position:absolute;inset:auto 0 100%;height:var(--gap,0px)}
 }
 @media(prefers-reduced-motion:reduce){.lamp,.lamp:before{animation:none}footer,main:has(.book.open) footer{transition:none}}
-.film{position:absolute;inset:0;object-fit:cover;pointer-events:none;filter:none;opacity:0;transition:opacity .55s}
-.running .film{opacity:1}
-.running .lamp{display:none}
-@media(min-aspect-ratio:1331/1000){.running .votives{display:none}}
+/* Register the window footage against the original cabinet and shelf. */
+.film{
+ position:absolute;inset:-.14% auto auto .22%;width:101.3%;height:103.4%;
+ object-fit:fill;pointer-events:none;filter:none;opacity:0;transition:opacity .55s;
+ --windows:linear-gradient(90deg,transparent 0%,#000 1.1% 13%,transparent 16.4% 81%,#000 84% 97%,transparent 98.4%);
+ --foreground:radial-gradient(ellipse 10% 27% at 90% 60%,transparent 45%,#000 83%),
+   radial-gradient(ellipse 9% 25% at 5.5% 72%,transparent 46%,#000 86%);
+ --edges:linear-gradient(transparent 0%,#000 4% 88%,transparent 96%);
+ mask-image:var(--windows),var(--foreground),var(--edges);
+ mask-composite:intersect;
+}
+.running .film{opacity:.9}
+@media(max-aspect-ratio:73/50){
+ .film{--edges:linear-gradient(transparent 0%,#000 12% 84%,transparent 96%)}
+}
+@media(min-aspect-ratio:5/2){
+ .film{--windows:linear-gradient(90deg,transparent,#000 7% 13%,transparent 16.4% 81%,#000 84% 91%,transparent 98%)}
+}
 .sound{position:absolute;top:4%;right:3%;z-index:2;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;color:#ffe4ad;background:none;border:0;font:inherit;cursor:pointer;text-shadow:0 2px 6px #000}
 .sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #100711)}
 .sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
