@@ -90,7 +90,7 @@ main:has(.book.open) footer{visibility:visible;opacity:1;pointer-events:auto;tra
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="detail" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 9 -1 0 -1 0" divisor="5" edgeMode="duplicate"/></filter></svg>
 <div class="room">
 <img class="scenery" src="room.webp" alt="" fetchpriority="high">
-<video class="scenery film" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="./dusk.mp4"></video>
+<video class="scenery film" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" data-film="./dusk-hq" data-audio="./dusk.flac"></video>
 <div class="lamp" aria-hidden="true"></div>
 <div class="votives">
 <i class="fire" style="--x:4.99%;--y:37.94%;--t:1.13s"></i>
@@ -166,80 +166,6 @@ document.addEventListener('pointerdown', event => {
 document.addEventListener('keydown', event => {
   if(event.key==='Escape'){reveal(null);document.activeElement.blur()}
 });
-const film = document.querySelector('.film');
-const sound = document.querySelector('.sound');
-const room = film.parentElement;
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-function runFilm(){
-  if (motion.matches || document.hidden) {
-    film.pause();
-    if (motion.matches) room.classList.remove('running');
-  } else film.play().catch(()=>{});
-}
-film.addEventListener('playing',()=>room.classList.add('running'));
-film.addEventListener('error',()=>room.classList.remove('running'));
-motion.addEventListener('change',runFilm);
-runFilm();
-
-const en = document.documentElement.lang === 'en';
-const preference = 'nicevinyl.gallery.music';
-let wanted = true, ctx, gain, source, loading;
-try { wanted = localStorage.getItem(preference)!=='off'; } catch {}
-function updateSound(){
-  const on = !!(wanted && source && ctx.state==='running');
-  sound.setAttribute('aria-pressed',String(on));
-  sound.title = on ? (en?'Mute music':'Выключить музыку') : (en?'Play music':'Включить музыку');
-  sound.setAttribute('aria-label',sound.title);
-}
-function playMusic(){
-  if(!wanted || document.hidden) return;
-  if(!ctx){
-    ctx = new AudioContext();
-    gain = ctx.createGain();
-    gain.gain.value = 0;
-    gain.connect(ctx.destination);
-    ctx.onstatechange = updateSound;
-  }
-  if(ctx.state !== 'running') ctx.resume().catch(updateSound);
-  if(!loading && !source){
-    loading = fetch('./dusk.flac').then(r=>{
-      if(!r.ok) throw Error('Music unavailable');
-      return r.arrayBuffer();
-    }).then(data=>ctx.decodeAudioData(data)).then(buffer=>{
-      source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      source.connect(gain);
-      source.start();
-      updateSound();
-    }).catch(()=>{
-      loading = null;
-      sound.title = en?'Retry music':'Загрузить музыку ещё раз';
-    });
-  }
-  gain.gain.setTargetAtTime(.8,ctx.currentTime,.045);
-  updateSound();
-}
-sound.addEventListener('click',()=>{
-  wanted = sound.getAttribute('aria-pressed')!=='true';
-  try { localStorage.setItem(preference,wanted?'on':'off'); } catch {}
-  if(wanted) playMusic();
-  else gain.gain.setTargetAtTime(0,ctx.currentTime,.018);
-  updateSound();
-});
-function unlock(event){
-  if(sound.contains(event.target)) return;
-  if(!room.classList.contains('running')) runFilm();
-  if(wanted && (!source || ctx.state!=='running')) playMusic();
-}
-document.addEventListener('click',unlock);
-document.addEventListener('keydown',unlock);
-document.addEventListener('visibilitychange',()=>{
-  runFilm();
-  if(document.hidden) ctx?.suspend().catch(()=>{});
-  else if(wanted) playMusic();
-});
-updateSound();
-playMusic();
 </script>
+<script src="../ambience.js"></script>
 </html>

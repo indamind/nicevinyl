@@ -3,11 +3,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151219">
 <meta name="description" content="Nice Vinyl — ИИ-персонажи, лорбуки и авторские проекты.">
 <title>Nice Vinyl — Оранжерея VHS</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./assets/vhs-icon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/vhs-icon.svg"><link rel="stylesheet" href="./style.css?v=foil1"><script defer src="./book.js"></script>
-</head><body>
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/vhs-icon.png"><link rel="icon" type="image/svg+xml" sizes="any" href="./assets/vhs-icon.svg"><link rel="stylesheet" href="./style.css?v=ambient1"><script defer src="./book.js"></script>
+<script defer src="./ambience.js"></script></head><body>
 <img class="scenery" src="./assets/glasshouse.webp" alt="" fetchpriority="high">
+<video class="film scenery" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-film="./assets/green" data-audio="./assets/green.flac"></video>
 <div class="site">
 <header class="mast"><a href="https://t.me/nicevinyl" target="_blank" rel="noopener" class="wordmark" aria-label="Nice Vinyl — Telegram"><img src="./assets/mast-medallion.svg" alt=""><span class="mast-name">Nice <em>Vinyl</em></span></a>
+<button type="button" class="sound" aria-pressed="false" aria-label="Включить музыку">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+
+</button>
 <button type="button" class="lang" aria-label="Switch to English" title="Switch to English" hidden><span lang="ru">RU</span><i aria-hidden="true">◆</i><span lang="en">EN</span></button></header>
 <main id="home">
 <section class="hero" aria-labelledby="name">

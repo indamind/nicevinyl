@@ -627,3 +627,13 @@ border:1px solid #c39a8552;box-shadow:inset 0 1px 0 #f3d7bc12,inset 0 0 14px #16
  .shelf-tape.archive .spine .compact{display:block}
  .shelf-layout .shelf-tape .spine small{letter-spacing:0}
 }
+
+.scenery.film{pointer-events:none;opacity:0;transition:opacity .55s}
+body.running .scenery.film{opacity:1}
+.mast .sound{margin-left:auto;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid #aa79594f;border-radius:7px;background:#1a121bb5;color:#ffe2ae;box-shadow:0 2px 7px #09050973;cursor:pointer}
+.mast .sound svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #100711)}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+.mast .sound:is(:hover,:focus-visible){color:#fff3cb;border-color:#deb77695}
+.mast .sound[aria-pressed=true] svg{filter:drop-shadow(0 0 4px #f7bd6890)}
+@media(max-width:355px){.mast .sound{width:36px}.mast .wordmark{font-size:17px;padding-right:2px}.mast{gap:4px}}
+@media(max-width:305px){.mast .wordmark img{display:none}}
