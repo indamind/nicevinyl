@@ -5,7 +5,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let filmLoading;
 async function loadFilm(){
   const pieces = await Promise.all([0,1,2,3,4].map(async n=>{
-    const url = film.dataset.film + '.part0' + n;
+    const url = film.dataset.film + '.part0' + n + (film.dataset.film === './assets/green' ? '?v=stable1' : '');
     const r = await fetch(url);
     if(!r.ok) throw Error('Background unavailable');
     return r.blob();
