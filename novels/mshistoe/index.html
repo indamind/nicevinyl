@@ -148,35 +148,50 @@ function film(key){
  const v=document.createElement('video');if(key==='idle')v.poster='kitchen.webp'
  v.muted=true;v.playsInline=true;v.loop=key==='idle';v.hidden=key!=="idle";v.src=media+key+'.mp4';art.append(v);return v
 }
+bg=film('idle')
+bg.play().catch(()=>{})
+const nose=film('nose')
+nose.preload='auto'
+nose.hidden=false
+nose.style.opacity=0
+nose.style.transition='opacity 130ms ease-out'
 function reset(){
- if(current){current.pause();current.remove();current=null}
- if(bg){bg.currentTime=0;bg.play().catch(()=>{})}
-}
-if(media){
- bg=film('idle');bg.onplaying=()=>bg.hidden=false;bg.play().catch(()=>{})
+ if(!current)return
+ current=null
+ bg.play().catch(()=>{})
+ nose.style.opacity=0
+ setTimeout(()=>{if(!current){nose.pause();nose.currentTime=0}},170)
 }
 function position(){
  say.style.left=Math.max(say.offsetWidth/2+6,Math.min(innerWidth-say.offsetWidth/2-6,cx))+'px'
  say.style.top=cy+'px'
 }
 function react(a){
+ if(current)return
  const id=++seq
  clearTimeout(hide);say.classList.remove('on')
- if(current)reset()
+
  const show=()=>{
  if(seq!==id)return
  say.textContent=a[5][a.i++%a[5].length];position();say.classList.add('on')
  hide=setTimeout(()=>say.classList.remove('on'),4200)
  }
- if(!['idle'].includes(a[0])){show();return}
- const v=current=film(a[0])
- let shown=false
- function reveal(){if(!shown&&seq===id){shown=true;show()}}
- v.onplaying=()=>{if(current!==v)return;v.hidden=false;bg.pause();setTimeout(reveal,850)}
- v.onended=()=>{if(current===v)reset()}
- function fail(){if(current!==v)return;reset();reveal()}
- v.onerror=fail;v.play().catch(fail)
- setTimeout(()=>{if(v.hidden)fail()},3000)
+ if(a[0]!=='nose'){show();return}
+ current=nose
+ nose.currentTime=0
+ let started=false
+ function fail(){if(seq===id&&current){reset();show()}}
+ nose.onplaying=()=>{
+  if(started||seq!==id||!current)return
+  started=true
+  nose.style.opacity=1
+  setTimeout(()=>{if(seq===id&&current){bg.pause();bg.currentTime=0}},180)
+  setTimeout(()=>{if(current)show()},3200)
+ }
+ nose.onended=reset
+ nose.onerror=fail
+ nose.play().catch(fail)
+ setTimeout(()=>{if(!started)fail()},4000)
 }
 for(const a of areas){
  const b=a.b=document.createElement('button');b.className='spot';b.setAttribute('aria-label',a[1]);a.i=0
