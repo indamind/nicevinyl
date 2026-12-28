@@ -65,7 +65,7 @@ ol{gap:12px 8px}li i{padding-right:3px}li svg{width:10px}li b:before{font:10px P
 li a:before,li>div:before{inset:4px}
 }
 </style>
-<main><div class="art"></div><header><a href="../">←　Галерея новелл</a><b>18+</b></header>
+<main><div class="art"></div><header><a href="../">←　Галерея<span> новелл</span></a><b>18+</b></header>
 <article><div class="rail"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="16" rx="4"/><path d="M4 11h16M12 2v9M8 18l-4 5m12-5 4 5M6 21h12M7 14.5h2m6 0h2"/></svg>МШИСТОЕ<i></i>05:40</div>
 <h1>ОБРАТНО<em>своим ходом<svg viewBox="0 0 330 20"><path d="M1 18Q120 -9 329 7Q122 4 1 18"/></svg></em></h1>
 <p>Вчера восемь человек ждали машину у клиники в Петербурге. За ними так и не приехали. А в рабочем чате уже есть голосовое о том, что все дома.</p><p>Ты узнаёшь свой голос.</p>
@@ -99,7 +99,7 @@ header{position:relative;z-index:3;pointer-events:none}header a,header button{po
 .art{--px:79%;background-image:linear-gradient(0deg,#121311 0%,transparent 23%),linear-gradient(90deg,#120f0b77,transparent 52%),url(kitchen.webp)}
 .art video{mask:linear-gradient(0deg,transparent,black 23%) intersect,linear-gradient(90deg,#0008,black 52%)}
 article{margin-top:calc(clamp(355px,98vw,530px) - 74px)}
-header a{font-size:12px;padding:8px}header{margin-inline:12px}
+header a span{display:none}header a{font-size:12px;padding:8px}header{margin-inline:12px}
 .say{font-size:13px;padding:9px 13px}
 }
 .art{background:none}
@@ -139,8 +139,8 @@ li a,li>div{height:51px}
 const art=document.querySelector('.art'),layer=document.createElement('div')
 layer.className='touch';art.after(layer)
 const areas=[
- ['hair','Волосы',1072,111,163,['М-м… Ещё немного.','Так я сейчас усну.','А вот так мне нравится.']],
- ['ear','Ухо',1242,254,85,['Ой! У тебя руки ледяные.','Ты чего подкрадываешься?','Я вообще-то щекотки боюсь.']],
+ ['hair','Волосы',1072,94,152,['М-м… Ещё немного.','Так я сейчас усну.','А вот так мне нравится.']],
+ ['ear','Ухо',1254,254,67,['Ой! У тебя руки ледяные.','Ты чего подкрадываешься?','Я вообще-то щекотки боюсь.']],
  ['nose','Нос',1108,332,58,['Ну всё. Теперь моя очередь.','Эй, аккуратнее с кольцом.','И что, смешно тебе?']],
  ['lips','Губы',1122,382,60,['Я… забыл, что хотел сказать.','Ну вот. Теперь я красный.','А можно ещё раз?..']],
  ['hand','Рука',1090,802,145,['Так я чай разолью.','Ладно. Давай сюда ладонь.','И как мне теперь пить?']]
@@ -241,6 +241,7 @@ for(const a of areas){
  let best=Infinity
  for(const t of areas){
  const r=t.b.getBoundingClientRect(),dist=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
+ if(t[0]==='hair'&&a!==t)continue
  if(dist<=r.width/2+1&&dist<best){best=dist;hit=t}
  }}
  react(hit,e)
@@ -254,7 +255,7 @@ function layout(){
  cx=off+1420*k;cy=Math.max(63,118*k)
  for(const a of areas){
  const size=Math.max(44,2*a[4]*k)+'px'
- Object.assign(a.b.style,{left:(off+a[2]*k)+'px',top:a[3]*k+'px',width:size,height:size})
+ Object.assign(a.b.style,{left:(off+a[2]*k)+'px',top:a[3]*k+'px',width:a[0]==='ear'?(102*k)+'px':size,height:a[0]==='hair'?(154*k)+'px':size})
  }
  position()
 }
