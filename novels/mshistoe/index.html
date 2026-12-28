@@ -143,11 +143,12 @@ const areas=[
  ['ear','Ухо',1254,254,67,['Ой! У тебя руки ледяные.','Ты чего подкрадываешься?','Я вообще-то щекотки боюсь.']],
  ['nose','Нос',1108,332,58,['Ну всё. Теперь моя очередь.','Эй, аккуратнее с кольцом.','И что, смешно тебе?']],
  ['lips','Губы',1122,382,60,['Я… забыл, что хотел сказать.','Ну вот. Теперь я красный.','А можно ещё раз?..']],
+ ['chain','Цепочка',1148,621,72,['Я бы и сам придвинулся…','Так близко достаточно?','Ну? Я слушаю.','Ты хоть предупреждай…','Я вообще-то чай пил…','И что мне теперь с тобой делать?','Ты сейчас очень рискуешь, знаешь?']],
  ['hand','Рука',1090,802,145,['Так я чай разолью.','Ладно. Давай сюда ладонь.','И как мне теперь пить?']]
 ]
 const say=document.createElement('div');say.className='say';say.setAttribute('role','status')
 let cx,cy,hide,seq=0,current,bg
-const media={"idle": "reactions/idle.mp4", "nose": "reactions/nose.mp4", "hand": "reactions/hand.mp4", "ear": "reactions/ear.mp4", "hair": "reactions/hair.mp4", "lips": "reactions/lips.mp4"}
+const media={"chain":"reactions/chain.mp4","idle": "reactions/idle.mp4", "nose": "reactions/nose.mp4", "hand": "reactions/hand.mp4", "ear": "reactions/ear.mp4", "hair": "reactions/hair.mp4", "lips": "reactions/lips.mp4"}
 function film(key){
  const v=document.createElement('video');if(key==='idle')v.poster='kitchen.webp'
  v.muted=true;v.playsInline=true;v.loop=key==='idle';v.hidden=key!=="idle";v.dataset.clip=key;v.src=media[key];art.append(v);return v
@@ -183,7 +184,7 @@ function reset(){
 }
 function position(){
  say.style.left=Math.max(say.offsetWidth/2+6,Math.min(innerWidth-say.offsetWidth/2-6,cx))+'px'
- say.style.top=cy+'px'
+ say.style.top=(current?.dataset.clip==='chain'&&innerWidth<=680?art.clientHeight-say.offsetHeight-34:cy)+'px'
 }
 let audio
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -213,7 +214,7 @@ function react(a,e){
 
  const show=()=>{
  if(seq!==id)return
- say.textContent=a[5][a.i++%a[5].length];position();say.classList.add('on')
+ say.textContent=a[0]==='chain'&&Math.random()<.05?'А теперь попробуй меня отпустить.':a[5][a.i++%a[5].length];position();say.classList.add('on')
  hide=setTimeout(()=>say.classList.remove('on'),4200)
  }
  const clip=player(a[0])
@@ -224,9 +225,19 @@ function react(a,e){
  clip.onplaying=()=>{
   if(started||seq!==id||!current)return
   started=true
+  if(a[0]==='chain'){
+   function follow(){
+    if(current!==clip||id!==seq)return
+    const t=clip.currentTime
+    const q=Math.max(0,Math.min(1,(t-1.6)/5.5,(14.9-t)/3.7))
+    clip.style.objectPosition=innerWidth<=680?(92-44*q*q*(3-2*q))+'% top':''
+    requestAnimationFrame(follow)
+   }
+   follow()
+  }
   softFlash(a.b,()=>{if(current&&seq===id)clip.style.opacity=1})
   setTimeout(()=>{if(seq===id&&current){bg.pause();bg.currentTime=0}},320)
-  setTimeout(()=>{if(current===clip)show()},{nose:3200,hair:2550,hand:3500,ear:1100,lips:2900}[a[0]])
+  setTimeout(()=>{if(current===clip)show()},{nose:3200,hair:2550,hand:3500,ear:1100,lips:2900,chain:6760}[a[0]])
  }
  clip.onended=()=>softFlash(a.b,reset)
  clip.onerror=fail
@@ -241,7 +252,7 @@ for(const a of areas){
  let best=Infinity
  for(const t of areas){
  const r=t.b.getBoundingClientRect(),dist=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
- if(t[0]==='hair'&&a!==t)continue
+ if((t[0]==='hair'||t[0]==='chain')&&a!==t)continue
  if(dist<=r.width/2+1&&dist<best){best=dist;hit=t}
  }}
  react(hit,e)
