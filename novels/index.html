@@ -4,7 +4,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" as="image" href="dusk-start.webp" fetchpriority="high">
 <title>Новеллы · Nice Vinyl</title>
-<link rel="icon" href="../assets/vhs-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="book.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="book.svg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100b13;color:#ffe4ad;font-family:Georgia,serif}
@@ -75,6 +76,36 @@ main:has(.book.open) footer{visibility:visible;opacity:1;pointer-events:auto;tra
 .book.open:before{inset:-1cqh -5cqh -3cqh -12cqh;pointer-events:auto;transform:none}
 .book.moss.open:before{inset:-1cqh -12cqh -3cqh -5cqh}
 footer{width:min(94vw,420px)}
+
+header{
+ top:1dvh;width:min(60dvh,66vw,760px);aspect-ratio:3;
+ container-type:inline-size;display:grid;align-content:center;
+ pointer-events:none;filter:drop-shadow(0 5px 5px #09020abb);
+}
+header::before,header::after{
+ content:"";position:absolute;bottom:76%;height:30dvh;width:max(7px,2.1cqw);
+ background:url(../assets/sign-chain.svg) center bottom/100% auto repeat-y;
+ transform:translateX(-50%);z-index:-2;left:16.5%;
+}
+header::after{left:81.7%}
+header img{position:absolute;inset:0;width:100%;height:auto;z-index:-1}
+header h1,header small{color:#ffe6ad;text-shadow:0 1px 1px #290b04,0 0 10px #ffc47c47}
+header h1{font:italic 400 9.6cqw/1 Georgia,serif;margin:0 0 0.8cqw}
+header small{font:600 2.55cqw/1.1 Georgia,serif;letter-spacing:.135em;text-transform:uppercase}
+html[lang=en] header h1{font-size:8cqw}
+@media(max-aspect-ratio:4/5),(max-width:620px) and (min-height:450px){
+ header{top:max(54px,8dvh);width:min(96vw,62dvh)}
+ .back{top:1%;left:1%}.sound{top:1%;right:1%}
+}
+@media(max-height:449px) and (max-width:520px){
+ header{top:38px;width:min(54dvh,70vw)}
+ .sound,.back{top:0;padding:6px;min-height:32px}
+}
+@media(max-width:740px) {
+ header::before,header::after{height:auto;top:-30dvh;bottom:76%}
+ .back,.sound{background:radial-gradient(ellipse,#0e0712 44%,#0e0712db 58%,transparent 73%);z-index:3}
+}
+@media(max-width:520px) {header small{letter-spacing:.09em;font-size:2.72cqw}}
 </style>
 <main>
 <button type="button" class="sound" aria-pressed="false" aria-label="Включить музыку">
@@ -83,7 +114,7 @@ footer{width:min(94vw,420px)}
 </button>
 
 <a class="back" href="../index.html" data-en="← Tape library">← Видеотека</a>
-<header><h1 data-en="Visual novels">Новеллы</h1><small data-en="Abandoned gallery">Заброшенная галерея</small></header>
+<header><img src="../assets/library-sign.webp" alt="" width="1800" height="600" fetchpriority="high"><h1 data-en="Visual novels">Новеллы</h1><small data-en="Abandoned gallery">Заброшенная галерея</small></header>
 <div class="room">
 <div class="backdrop" style="position:absolute;inset:0"><img class="scenery" src="dusk-start.webp" alt="" fetchpriority="high">
 <video class="film scenery" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-film="./dusk-hq" data-audio="./dusk.flac"></video></div>
