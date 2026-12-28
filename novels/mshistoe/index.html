@@ -105,7 +105,7 @@ header a{font-size:12px;padding:8px}header{margin-inline:12px}
 .art video{mask:none;display:block}
 .art video[hidden]{display:none}
 .art:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#121311,transparent 17%),linear-gradient(90deg,#100f0ecc 0%,#100f0e80 31%,transparent 53%)}
-main{justify-content:flex-start;min-height:max(100svh,56.25vw)}
+main{overflow-x:clip;justify-content:flex-start;min-height:max(100svh,56.25vw)}
 section,footer{width:min(420px,36vw)}
 article{width:min(460px,37vw);margin-block:clamp(18px,3vh,54px) 20px}
 h1{font-size:clamp(62px,min(7.5vw,11vh),132px);margin-top:10px}
@@ -129,6 +129,9 @@ h1{font-size:min(17vw,86px)}
 ol{gap:8px 6px}
 li a,li>div{height:51px}
 }
+.say{border-radius:23px 23px 23px 12px;text-align:center;text-wrap:balance;transform-origin:0 85%;transform:translate(-50%,6px) scale(.8);transition:opacity .15s,transform .28s cubic-bezier(.2,1.55,.4,1);font-size:clamp(13px,1.1vw,19px);padding:.75em 1em}
+.say:before{border:none;top:auto;bottom:5px;left:-13px;width:22px;height:20px;transform:none;background:#fff0d6;clip-path:polygon(0 100%,65% 0,100% 93%)}
+@media(max-width:680px){.art{--px:92%}.say{padding:8px;font-size:12px}}
 </style>
 <script>
 (()=>{
@@ -154,10 +157,11 @@ const nose=film('nose')
 nose.preload='auto'
 nose.hidden=false
 nose.style.opacity=0
-nose.style.transition='opacity 130ms ease-out'
+nose.style.transition='opacity 100ms ease-out'
 function reset(){
  if(!current)return
  current=null
+ nose.style.transition="opacity 100ms ease-out"
  bg.play().catch(()=>{})
  nose.style.opacity=0
  setTimeout(()=>{if(!current){nose.pause();nose.currentTime=0}},170)
@@ -166,8 +170,29 @@ function position(){
  say.style.left=Math.max(say.offsetWidth/2+6,Math.min(innerWidth-say.offsetWidth/2-6,cx))+'px'
  say.style.top=cy+'px'
 }
-function react(a){
+let audio
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function pop(a,e){
+ try{
+ audio??=new (window.AudioContext||window.webkitAudioContext)()
+ if(audio.state==='suspended')audio.resume().catch(()=>{})
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+ o.frequency.setValueAtTime(370,t);o.frequency.exponentialRampToValueAtTime(840,t+.046);o.frequency.exponentialRampToValueAtTime(560,t+.13)
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.072,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+.16)
+ o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.17)
+ }catch{}
+ if(reduced.matches)return
+ const r=layer.getBoundingClientRect(),x=e.detail?e.clientX-r.left:a.b.offsetLeft,y=e.detail?e.clientY-r.top:a.b.offsetTop
+ for(let i=0;i<6;i++){
+ const p=document.createElement('i'),angle=i*Math.PI/3+.3,d=i%2?25:38
+ p.style.cssText='position:absolute;color:#ffdf9a;text-shadow:0 0 6px #ffbd51;font:18px serif;left:'+x+'px;top:'+y+'px'
+ p.textContent=i%2?'•':'✦';p.setAttribute('aria-hidden','true');layer.append(p)
+ p.animate([{transform:'translate(-50%,-50%) scale(.3)'},{opacity:1,offset:.3},{transform:'translate(-50%,-50%) translate('+d*Math.cos(angle)+'px,'+d*Math.sin(angle)+'px) scale(.5)',opacity:0}],{duration:420,easing:'ease-out'}).onfinish=()=>p.remove()
+ }
+}
+function react(a,e){
  if(current)return
+ pop(a,e)
  const id=++seq
  clearTimeout(hide);say.classList.remove('on')
 
@@ -184,7 +209,13 @@ function react(a){
  nose.onplaying=()=>{
   if(started||seq!==id||!current)return
   started=true
-  nose.style.opacity=1
+  if(reduced.matches)nose.style.opacity=1
+  else{
+   art.style.transformOrigin=a.b.offsetLeft+'px '+a.b.offsetTop+'px'
+   art.animate([{transform:'scale(1)'},{transform:'scale(1.025)',offset:.24},{transform:'scale(1)'}],{duration:340,easing:'ease-out'})
+   nose.style.transition='none'
+   setTimeout(()=>{if(current&&seq===id)nose.style.opacity=1},60)
+  }
   setTimeout(()=>{if(seq===id&&current){bg.pause();bg.currentTime=0}},180)
   setTimeout(()=>{if(current)show()},3200)
  }
@@ -203,13 +234,15 @@ for(const a of areas){
  const r=t.b.getBoundingClientRect(),dist=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)
  if(dist<=r.width/2+1&&dist<best){best=dist;hit=t}
  }}
- react(hit)
+ react(hit,e)
  };layer.append(b)
 }
 layer.append(say)
 function layout(){
  const w=art.clientWidth,h=art.clientHeight,k=Math.max(w/1672,h/941),off=(w-1672*k)*parseFloat(getComputedStyle(art).getPropertyValue('--px'))/100
- layer.style.height=h+'px';cx=off+1100*k;cy=490*k
+ layer.style.height=h+'px';const start=off+1290*k
+ say.style.maxWidth=Math.min(250,Math.max(104,w-start-14),Math.max(135,255*k))+'px'
+ cx=off+1420*k;cy=Math.max(63,118*k)
  for(const a of areas){
  const size=Math.max(44,2*a[4]*k)+'px'
  Object.assign(a.b.style,{left:(off+a[2]*k)+'px',top:a[3]*k+'px',width:size,height:size})
