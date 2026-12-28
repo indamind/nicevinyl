@@ -1,3 +1,33 @@
+// Measure the large viewport independently of the browser's retractable toolbars.
+(() => {
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;inset:0;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.append(probe);
+  const layers = document.querySelectorAll('body > .scenery');
+  const gutter = 8;
+  let width = 0, height = 0;
+  function fit() {
+    const w = probe.clientWidth, h = probe.clientHeight;
+    if (!w || !h || (Math.abs(width - w) <= gutter && Math.abs(height - h) <= gutter)) return;
+    width = w;
+    height = h;
+    // Keep a small margin below and to the right for minor viewport growth.
+    const W = w + gutter, H = h + gutter;
+    const position = w / h >= 1.2
+      ? 'min(0px, calc(50% + ' + (H * .16596) + 'px)) 45%'
+      : w <= 680 ? '62% 50%' : '50% 45%';
+    for (const layer of layers) {
+      layer.style.width = W + 'px';
+      layer.style.height = H + 'px';
+      layer.style.objectPosition = position;
+    }
+    document.body.style.setProperty('--room-width', W + 'px');
+    document.body.style.setProperty('--room-height', H + 'px');
+  }
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(probe);
+  else window.addEventListener('resize', fit);
+})();
 (() => {
   const scene = document.querySelector('.scene');
   const toggle = document.querySelector('.lang');
