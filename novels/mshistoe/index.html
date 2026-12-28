@@ -101,6 +101,34 @@ article{margin-top:calc(clamp(355px,98vw,530px) - 74px)}
 header a{font-size:12px;padding:8px}header{margin-inline:12px}
 .say{font-size:13px;padding:9px 13px}
 }
+.art{background:none}
+.art video{mask:none;display:block}
+.art video[hidden]{display:none}
+.art:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#121311,transparent 17%),linear-gradient(90deg,#100f0ecc 0%,#100f0e80 31%,transparent 53%)}
+main{justify-content:flex-start;min-height:max(100svh,56.25vw)}
+section,footer{width:min(420px,36vw)}
+article{width:min(460px,37vw);margin-block:clamp(18px,3vh,54px) 20px}
+h1{font-size:clamp(62px,min(7.5vw,11vh),132px);margin-top:10px}
+p{font-size:clamp(14px,1vw,18px);line-height:1.45;margin:10px 0}
+.ticket{margin-top:16px;width:min(315px,100%)}
+.ticket span{padding-block:9px}
+.ticket strong{font-size:21px}
+h2{font-size:24px}
+ol{grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0 20px}
+li a,li>div{height:clamp(47px,6.3vh,62px)}
+li b{font-size:24px}
+li b:before{font:10px P;margin-bottom:1px}
+li svg{width:10px}
+li a:before,li>div:before{inset:4px}
+@media(min-width:681px) and (max-width:980px){body{--space:4vw}section,footer,article{width:40vw}section small{font-size:10px}.art{--px:56%}}
+@media(max-width:680px){
+.art:after{background:linear-gradient(0deg,#121311,transparent 20%)}
+article{width:auto;margin-top:calc(clamp(355px,98vw,530px) - 74px)}
+section,footer{width:min(360px,100% - 2 * var(--space))}
+h1{font-size:min(17vw,86px)}
+ol{gap:8px 6px}
+li a,li>div{height:51px}
+}
 </style>
 <script>
 (()=>{
@@ -117,7 +145,8 @@ const say=document.createElement('div');say.className='say';say.setAttribute('ro
 let cx,cy,hide,seq=0,current,bg
 const media='reactions/'
 function film(key){
- const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=key==='idle';v.hidden=key!=="idle";v.src=media+key+'.mp4';art.append(v);return v
+ const v=document.createElement('video');if(key==='idle')v.poster='kitchen.webp'
+ v.muted=true;v.playsInline=true;v.loop=key==='idle';v.hidden=key!=="idle";v.src=media+key+'.mp4';art.append(v);return v
 }
 function reset(){
  if(current){current.pause();current.remove();current=null}
