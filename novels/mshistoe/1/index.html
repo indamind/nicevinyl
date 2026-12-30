@@ -1242,7 +1242,7 @@ input[type=checkbox]{width:22px;height:22px}
 .trackList small{font-size:12px;color:#c4cfde;margin-top:3px}
 .trackList svg,.trackList time{margin-left:auto;color:#ffdaa0;font:bold 13px M}
 .trackList svg{height:17px;width:17px}
-#tapeStatus{grid-column:1/-1;color:#ffcc97;text-align:center}
+#tapeStatus{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:7;width:max-content;max-width:94%;padding:7px 12px;border:1px solid #ffd18b80;border-radius:8px;background:#0e192bf5;color:#ffddaa;text-align:center;font:700 12px/1.35 M;pointer-events:none}
 .stamps{gap:clamp(6px,1.9vw,13px)}
 .pinCell[data-pin="49"],.pinCell[data-pin="50"],.pinCell[data-pin="51"]{border-color:#d49b7277}
 @media(max-width:720px){
@@ -1772,7 +1772,7 @@ box-shadow:inset 1px -1px 3px #4e291e99,inset 0 0 2px 1px #fff3ccad;outline:1px 
 @media(max-width:420px){#modal:has(#nyTree) #modalTitle{font-size:29px}#nyTree{width:43px;left:8px;top:17px}}
 @media(max-width:720px) and (orientation:portrait){
  .winterDeck .trackList{order:6}
- .winterDeck #tapeStatus{order:7}
+
  .winterDeck .musicLayout{gap:7px}
  .winterDeck .paperNote{padding:10px;font-size:17px;line-height:1.04;min-height:74px}
  .winterDeck .deckCover .sleeve{width:clamp(72px,11vh,98px)}
@@ -5777,14 +5777,14 @@ function musicRoom(fromTree=false){
  panel(title,collectionNav('tape')+
   '<div class="railCount"><i></i>'+icon('train')+'<span>Доступно <strong>'+(count+Number(found))+'</strong> из '+(2+Number(found))+'</span><i></i></div>'+
   '<div id="musicRoom"><div class="musicLayout">'+eqMarkup+'<div class="deckCover"><button type="button" class="sleeve" aria-haspopup="dialog"><img alt=""><span aria-hidden="true">▶</span></button><div><small>Каша</small><b></b></div></div>'+
-  '<div id="recorder"><div class="deckStrip"><i></i>МШИСТОЕ<span>СТЕРЕО &nbsp; • &nbsp; МК-60</span></div>'+
+  '<div id="recorder"><div id="tapeStatus" role="status" hidden></div><div class="deckStrip"><i></i>МШИСТОЕ<span>СТЕРЕО &nbsp; • &nbsp; МК-60</span></div>'+
   '<div id="tapeBody" aria-hidden="true"><div class="tapeLabel"><small></small><b></b><span>60</span></div>'+
   '<div class="tapeBand"><div class="rotors"><i class="coil leftCoil"></i><i class="coil rightCoil"></i><div class="cog"></div><div class="cog"></div></div></div>'+
   '<div class="felt"><i></i><i></i><i></i><i></i></div></div>'+
   '<div class="tapeSeek"><time>0:00</time><input type="range" min="0" max="275" step="0.1" value="0" id="tapeHead" aria-label="Позиция в песне"><time></time></div>'+
   '<div class="deckKeys">'+key('rewind','Назад на 10 секунд')+key('stop','Стоп')+key('play','Слушать')+key('skip','Вперёд на 10 секунд')+key('repeat','Повтор песни')+'</div>'+
   '<label class="tapeVol">'+icon('audio')+'<input type="range" min="0" max="100" step="1" id="tapeLevel" aria-label="Громкость магнитофона"><output></output></label></div>'+
-  '<div class="trackList">'+tracks+'</div>'+letterMarkup+'<div id="tapeStatus" role="status" hidden></div></div></div>',
+  '<div class="trackList">'+tracks+'</div>'+letterMarkup+'</div></div>',
   '<span>Мшистое</span><i aria-hidden="true"></i><span>05:40</span>');
  connectTabs('tape');
  const tree=document.createElement('button')
